@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://river2sevan.am/sitemap.xml
