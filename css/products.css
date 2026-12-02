@@ -1,0 +1,35 @@
+/* Integrated Water2Data product experiences */
+.product-demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:32px 0 24px}
+.product-demo-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:280px;padding:22px 24px 20px;border-radius:22px;border:1px solid rgba(146,205,222,.2);background:linear-gradient(145deg,#113347 0%,#0a2638 85%);color:#f3fcff;transition:.2s;overflow:hidden;box-shadow:0 18px 50px rgba(1,9,14,.12)}
+.product-demo-card:hover{transform:translateY(-2px);border-color:rgba(121,228,211,.7)}
+.product-demo-card.active{border-color:#79e4d3;box-shadow:0 0 0 1px rgba(121,228,211,.45),0 16px 42px rgba(0,0,0,.18)}
+.product-demo-card-art{height:114px;width:100%;margin:-4px 0 10px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(49,183,187,.15),transparent 65%);border-radius:12px}
+.product-demo-card-art svg{display:block;width:100%;height:100%;max-width:420px}
+.product-demo-tag{font-size:10px;letter-spacing:1.25px;color:#79e4d3;font-weight:800;margin-bottom:8px}
+.product-demo-card strong{font-size:21px;font-weight:800;margin-bottom:8px}
+.product-demo-card>span:not(.product-demo-tag):not(.product-demo-card-cta){color:#b6ceda;font-size:13px;line-height:1.55;max-width:490px;flex:1}
+.product-demo-card-cta{color:#83e8db;font-size:13px;font-weight:800;margin-top:16px}
+.product-live{border:1px solid rgba(127,211,219,.35);border-radius:20px;overflow:hidden;background:#081d2b;box-shadow:0 22px 65px rgba(0,0,0,.23)}
+.product-live-top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;border-bottom:1px solid rgba(131,183,206,.2)}
+.product-live-top h3{font-size:22px;margin:6px 0 0;color:#f1fafd}
+.product-live-actions{display:flex;gap:9px;flex-wrap:wrap}
+.product-live-button{display:inline-flex;align-items:center;justify-content:center;padding:11px 13px;color:#e9faff;background:#0e3444;border:1px solid #386476;border-radius:10px;font-size:12px;font-weight:800;white-space:nowrap}
+.product-live-button:hover{background:#145269}
+.product-frame-shell{height:min(83vh,940px);min-height:600px;background:#05121e;position:relative}
+.product-frame-shell iframe{width:100%;height:100%;display:block;border:0;background:#06111b}
+.product-demo-loading{position:absolute;inset:0;display:grid;place-items:center;color:#8dded4;font-size:14px;background:#071c29;z-index:0}
+.product-live-bottom{display:flex;gap:15px;justify-content:space-between;align-items:flex-start;padding:12px 19px 15px;font-size:11px;color:#8eb4c4;line-height:1.5}
+.product-live-bottom span{max-width:54%}
+.quick-demo{margin-top:24px;border:1px solid rgba(141,193,208,.3);border-radius:14px;padding:16px 18px;background:rgba(6,22,34,.4)}
+.quick-demo summary{font-weight:750;color:#d9f4f4;cursor:pointer}
+.quick-demo[open] .simulator{margin-top:18px}
+.product-frame-shell:fullscreen{height:100vh;background:#06111b}
+.product-frame-shell:fullscreen iframe{height:100vh}
+@media(max-width:860px){
+  .product-demo-grid{grid-template-columns:1fr}
+  .product-demo-card{min-height:235px}
+  .product-live-top{align-items:flex-start;flex-direction:column}
+  .product-frame-shell{min-height:610px;height:82vh}
+  .product-live-bottom{display:block}
+  .product-live-bottom span{display:block;max-width:none;margin-bottom:6px}
+}

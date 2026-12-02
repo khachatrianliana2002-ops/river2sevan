@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Water2Data | Decapod — Donor Simulator (Հայերեն / English)</title>
+<style>
+:root{
+  --bg:#06111b; --bg2:#0a1d2d; --card:#0d2433; --card2:#10293b; --line:#21455b;
+  --text:#ebf9ff; --sub:#99b6c6; --cyan:#64e7e2; --teal:#23d3c8; --blue:#67bfff; --green:#73e1a6; --warn:#ffd27f; --red:#ff808f;
+}
+*{box-sizing:border-box} html,body{margin:0;padding:0;background:radial-gradient(circle at 20% -10%, #11334a 0, transparent 32%), radial-gradient(circle at 85% 0%, #0d2941 0, transparent 25%), var(--bg); color:var(--text); font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans Armenian", sans-serif;}
+body{min-height:100vh}
+a{color:inherit}
+button,select,input{font:inherit}
+button{cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #163449;position:sticky;top:0;background:rgba(6,17,27,.88);backdrop-filter: blur(10px); z-index:20}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;border:1px solid #2b6870;background:linear-gradient(145deg,#123643,#0c2134);display:grid;place-items:center;color:var(--cyan);font-size:20px;box-shadow:0 0 20px rgba(35,211,200,.15)}
+.brand h1{margin:0;font-size:30px;letter-spacing:-1px}.brand h1 .sea{color:var(--cyan)} .brand small{display:block;color:var(--sub);font-size:12px;margin-top:3px}
+.top{display:flex;align-items:center;gap:10px}.badge{font-size:11px;padding:7px 10px;border:1px solid #2b5565;border-radius:999px;background:#102a38;color:#b5d8e6;font-weight:700;letter-spacing:.8px}
+.switch{display:flex;gap:4px;border:1px solid #2b5565;border-radius:12px;background:#0f2433;padding:4px}.switch button{background:transparent;border:0;color:#9cc0cf;padding:8px 12px;border-radius:8px;font-weight:800}.switch button.active{background:var(--teal);color:#02282a}
+.wrapper{display:grid;grid-template-columns:260px 1fr;gap:18px;max-width:1600px;padding:20px;margin:0 auto}
+.sidebar{background:linear-gradient(180deg,#0d2231,#0a1b29);border:1px solid var(--line);border-radius:18px;padding:16px;position:sticky;top:88px;height:calc(100vh - 108px)}
+.navbtn{width:100%;display:flex;align-items:center;gap:12px;padding:13px 12px;margin:0 0 10px;border-radius:12px;border:1px solid #1f4257;background:#0d2231;color:#b4d0dd;font-weight:700;text-align:left}
+.navbtn .ico{width:30px;height:30px;border-radius:9px;background:#133243;display:grid;place-items:center;color:var(--cyan)}
+.navbtn.active{background:linear-gradient(180deg,#133b4e,#0f303d);border-color:#3bded1;color:white;box-shadow:0 0 0 1px rgba(35,211,200,.25) inset}
+.sidebar .foot{margin-top:18px;padding-top:16px;border-top:1px solid #1d3b4f;color:var(--sub);font-size:12px;line-height:1.6}
+.content{display:flex;flex-direction:column;gap:18px}
+.hero{background:linear-gradient(155deg,#0d2433,#0a1928);border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:18px;overflow:hidden}
+.hero h2{margin:6px 0 8px;font-size:36px;letter-spacing:-1px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1.6px}.hero p{color:#c2d7e3;line-height:1.65}.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.cta{padding:11px 14px;border-radius:12px;border:1px solid #2a5367;background:#102736;color:#dcfbff;font-weight:700}.cta.primary{background:linear-gradient(90deg,#20d1c7,#67e4e0);color:#04282c;border-color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.kpi{background:#0e2232;border:1px solid #1e4458;border-radius:16px;padding:14px}.kpi .val{font-size:28px;font-weight:900;color:var(--cyan)}.kpi .lab{font-size:12px;color:#a1c0ce}.kpi .sub{font-size:11px;color:#7ea6b8;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.panel{background:linear-gradient(180deg,#0d2433,#0a1a28);border:1px solid var(--line);border-radius:20px;padding:18px;overflow:hidden}.panel h3{margin:0 0 6px;font-size:22px}.panel h4{margin:0 0 12px;font-size:16px}.subtext{color:var(--sub);font-size:13px;line-height:1.6}
+.device-stage{background:radial-gradient(circle at 50% 0%, rgba(103,191,255,.14), transparent 36%), linear-gradient(180deg,#081621,#07131d);border:1px solid #183244;border-radius:22px;padding:16px;position:relative;min-height:560px}
+.device-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.pillbtn{border:1px solid #294f63;background:#102433;color:#c0d8e4;padding:8px 10px;border-radius:999px;font-size:12px;font-weight:700}.pillbtn.active{background:#133a49;color:#fff;border-color:#37ded2}
+.stage{display:grid;grid-template-columns:1fr 280px;gap:16px;align-items:start}
+.canvasWrap{background:linear-gradient(180deg,#091724,#08131d);border:1px solid #163343;border-radius:18px;padding:16px;min-height:475px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+#deviceSvg{width:100%;max-width:640px;height:auto}.callout{position:absolute;background:rgba(10,31,43,.9);border:1px solid #225167;border-radius:12px;padding:10px 12px;font-size:12px;color:#d8eef7;max-width:190px;box-shadow:0 15px 30px rgba(0,0,0,.2)}.callout strong{display:block;color:var(--cyan);margin-bottom:4px}.c1{top:54px;left:24px}.c2{top:112px;right:24px}.c3{bottom:48px;left:26px}.waterline{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(180deg, rgba(40,192,219,.15), rgba(12,77,102,.34) 15%, rgba(7,31,46,.65));border-top:2px solid rgba(110,233,245,.38);display:none}
+.sidebarCard{display:flex;flex-direction:column;gap:12px}.metric{background:#0d2130;border:1px solid #1a3d50;padding:12px;border-radius:14px}.metric .row{display:flex;justify-content:space-between;gap:8px;align-items:center}.metric .name{font-size:12px;color:#c2d7e4;font-weight:700}.metric .value{font-size:21px;font-weight:900}.good{color:var(--green)}.warn{color:var(--warn)}.bad{color:var(--red)}
+.bar{height:8px;background:#163142;border-radius:999px;overflow:hidden;margin-top:8px}.bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));width:40%}
+.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.control{background:#0d2130;border:1px solid #1a3d50;border-radius:14px;padding:12px}.control label{display:flex;justify-content:space-between;font-size:12px;color:#bfd8e5;font-weight:700;margin-bottom:8px}.control input{width:100%}
+input[type=range]{accent-color:var(--teal)}
+.spark svg{width:100%;height:76px;display:block}
+.rowcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mini{background:#0d2130;border:1px solid #1a3d50;border-radius:16px;padding:15px}.mini h5{margin:0 0 8px;font-size:15px}.mini p{margin:0;color:var(--sub);font-size:13px;line-height:1.6}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:stretch}.flow .node{background:#0d2130;border:1px solid #1d4154;border-radius:18px;padding:16px;text-align:center;position:relative}.flow .node:not(:last-child)::after{content:'→';position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-size:26px;color:#3bded1}.node .icon{font-size:30px;margin-bottom:8px}.node h5{margin:0 0 6px;font-size:15px}.node p{margin:0;color:var(--sub);font-size:12px;line-height:1.55}
+.table{width:100%;border-collapse:collapse;margin-top:10px}.table th,.table td{border-bottom:1px solid #183448;padding:12px 10px;text-align:left;font-size:13px}.table th{color:#9ec2d0;font-size:12px;text-transform:uppercase;letter-spacing:.7px}.table td small{display:block;color:#7ea6b8;margin-top:4px}
+.business-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px}.selrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 14px}.select, .checklist{background:#0d2130;border:1px solid #1b3f53;border-radius:16px;padding:14px}.select label{display:block;font-size:12px;color:#9fc2d1;margin-bottom:6px}.select select{width:100%;background:#0a1c29;color:#ecfbff;border:1px solid #274d61;border-radius:10px;padding:10px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.options label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#c2d8e4;background:#102433;border:1px solid #1e4358;padding:10px;border-radius:12px}
+.summary{background:linear-gradient(180deg,#10293c,#0c2030);border:1px solid #22516a;border-radius:18px;padding:16px}.price{font-size:34px;font-weight:900;color:var(--cyan);margin:6px 0}.tagrow{display:flex;flex-wrap:wrap;gap:8px}.tag2{font-size:12px;border:1px solid #2a5164;background:#0e2433;padding:7px 9px;border-radius:999px;color:#c5dce8}.list{margin:12px 0 0;padding-left:18px;color:#d1e6f0}.list li{margin:8px 0;line-height:1.55}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cardlist{display:grid;gap:12px}.item{background:#0d2130;border:1px solid #1a3d50;border-radius:16px;padding:14px}.item h5{margin:0 0 6px;font-size:15px}.item p{margin:0;color:var(--sub);font-size:13px;line-height:1.6}
+footer{padding:8px 24px 26px;color:#7597aa;font-size:12px;max-width:1600px;margin:0 auto}.hidden{display:none !important}
+@media(max-width:1200px){.wrapper{grid-template-columns:1fr}.sidebar{position:relative;top:0;height:auto}.hero,.grid2,.business-grid,.two-col,.stage{grid-template-columns:1fr}.kpis,.rowcards,.flow{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:760px){header{flex-direction:column;align-items:flex-start}.kpis,.rowcards,.flow,.controls,.options,.selrow{grid-template-columns:1fr}.brand h1{font-size:24px}.hero h2{font-size:29px}}
+
+/* Donor presentation: large hero-scale device, with real interactive zoom */
+.simLayout{display:flex;flex-direction:column;gap:18px;min-width:0}
+.simLayout .device-stage{min-height:0;padding:22px 24px 20px}
+.simLayout .device-header{align-items:center;margin-bottom:15px}
+.device-tools{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap}
+.zoom-tools{display:flex;gap:4px;padding:4px;border:1px solid #254d60;border-radius:12px;background:#0b1c2b}
+.zoom-btn{height:34px;min-width:36px;background:#123145;border:0;border-radius:8px;color:#bfe9f2;font-weight:800;font-size:18px}
+.zoom-btn:hover,.zoom-btn:focus-visible{background:#205468;color:white}
+#zoomLevel{font-size:12px;min-width:56px;color:#50e6db}
+.simLayout .stage{grid-template-columns:minmax(0,1fr) minmax(220px,262px);gap:16px;align-items:stretch}
+.visualCol{min-width:0;display:flex;flex-direction:column;gap:12px}
+.simLayout .canvasWrap{min-height:615px;height:min(75vh,730px);padding:20px;isolation:isolate;background:linear-gradient(180deg,#0b2132 0%,#081722 66%,#07131e 100%)}
+#deviceSvg{width:100%;height:100%;max-width:none;max-height:none;position:relative;z-index:3;transform:scale(var(--zoom,1));transition:transform .24s ease;transform-origin:center center;filter:drop-shadow(0 28px 32px #0009)}
+.stage-grid{position:absolute;inset:0;z-index:0;opacity:.20;background-image:linear-gradient(#28546b 1px,transparent 1px),linear-gradient(90deg,#28546b 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom, transparent 0%, black 38%,transparent 96%)}
+.stage-halo{position:absolute;z-index:0;top:5%;left:17%;right:17%;height:68%;border-radius:50%;background:radial-gradient(ellipse,rgba(39,185,197,.16) 0,rgba(40,127,160,.055) 44%,transparent 73%);filter:blur(12px)}
+.device-caption{position:absolute;left:17px;bottom:14px;z-index:7;color:#6e9cb0;font-weight:800;letter-spacing:.8px;font-size:10px;text-transform:uppercase}
+.simLayout .waterline{z-index:4;pointer-events:none}
+.device-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.device-legend .callout{position:relative;inset:auto;max-width:none;box-shadow:none;background:#0b2230;border:1px solid #204b5e;line-height:1.5;padding:12px 13px;min-height:84px;font-size:11px}
+.device-legend .callout strong{font-size:12px}
+.simLayout .sidebarCard{align-self:stretch;justify-content:space-between}
+.simLayout .sidebarCard .metric{padding:16px 15px}
+.simLayout .sidebarCard .metric .name{font-size:12px}
+.simLayout .sidebarCard .metric .value{font-size:25px}
+.canvasWrap:fullscreen,.canvasWrap:-webkit-full-screen{min-height:100vh!important;height:100vh!important;width:100vw!important;border-radius:0;background:#071b2a!important}
+.canvasWrap:fullscreen #deviceSvg{max-height:90vh!important;height:90vh!important}
+.canvasWrap:fullscreen .device-caption{bottom:30px;left:35px}
+@media(max-width:1200px){.simLayout .stage{grid-template-columns: minmax(0,1fr) 250px}.simLayout .canvasWrap{min-height:560px;height:70vh}}
+@media(max-width:850px){.simLayout .stage{grid-template-columns:1fr}.simLayout .canvasWrap{height:590px;min-height:500px}.simLayout .sidebarCard{display:grid;grid-template-columns:repeat(2, minmax(0,1fr))}.device-legend{grid-template-columns:1fr 1fr}.device-header{flex-direction:column;align-items:flex-start!important}}
+@media(max-width:550px){.device-legend{grid-template-columns:1fr}.simLayout .canvasWrap{height:440px;min-height:440px;padding:8px}.simLayout .sidebarCard{grid-template-columns:1fr}.simLayout .device-stage{padding:14px}.device-tools{width:100%;justify-content:space-between}.zoom-btn{min-width:30px}#zoomLevel{min-width:48px}}
+
+/* v3 — refined engineering product render and transparent configurable pricing */
+.simLayout .canvasWrap{background:radial-gradient(ellipse at 47% 40%,rgba(35,87,109,.19) 0%,rgba(5,19,30,.02) 60%),linear-gradient(135deg,#0a1c2c 0%,#071422 52%,#081521 100%);border:1px solid #1c485a;min-height:650px}
+.simLayout .canvasWrap::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 45% 40%,rgba(81,174,188,.06) 0,transparent 36%);pointer-events:none}
+#deviceSvg{filter:drop-shadow(0 32px 35px rgba(0,0,0,.68));transform-origin:50% 50%;transition:transform .55s cubic-bezier(.22,.65,.13,1)}
+@keyframes depthglow{50%{opacity:.53;transform:scale(1.05)}}
+.stage-halo{animation:depthglow 5s ease-in-out infinite}
+.simLayout .waterline{background:linear-gradient(180deg,rgba(56,203,225,.05) 0,rgba(30,157,194,.22) 14%,rgba(7,76,114,.42) 76%,rgba(3,34,55,.55) 100%);border-top:2px solid #66dbec6c;box-shadow:0 -10px 24px #20c1e433,inset 0 15px 15px #58cce317}
+.simLayout .waterline::before{content:"";position:absolute;top:-7px;left:-15%;right:-15%;height:17px;border-radius:50%;border-top:2px solid #85eafb80;filter:blur(2px)}
+.deviceSpecPill{position:absolute;z-index:8;right:16px;top:15px;border:1px solid #2c5c6b;background:#09212fcf;color:#b9e9ec;border-radius:22px;padding:7px 11px;font-size:11px;letter-spacing:.15px;font-weight:700}
+.v3notice{margin-top:13px;border:1px solid #326079;background:#102c3c;border-radius:12px;padding:12px 14px;line-height:1.5;font-size:12px;color:#acd5e3}
+.sensorSectionTitle{font-weight:800;font-size:15px;margin:20px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sensorSectionTitle small{font-weight:800;background:#12464a;border:1px solid #247b73;color:#9effee;border-radius:30px;padding:5px 9px;font-size:11px;white-space:nowrap}
+.sensorPriceList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sensorPriceItem{padding:10px 11px;border-radius:13px;background:#0b1e2c;border:1px solid #204354;display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;min-width:0;transition:border-color .15s ease,background .15s ease}
+.sensorPriceItem.selected{background:linear-gradient(135deg,#103a42,#0b2937);border-color:#3c9a99}
+.sensorPriceItem .sxname{font-weight:780;font-size:12px;line-height:1.35}
+.sensorPriceItem .smeta{font-size:11px;color:#83adbc;margin-top:4px}
+.sensorPriceItem .sprice{font-size:11px;color:#a9e7e0;margin-top:6px;font-weight:800}
+.qtyctrl{display:flex;align-items:center;gap:6px}
+.qtyctrl button{border:1px solid #2c5664;background:#142e3e;width:26px;height:29px;border-radius:7px;color:#d9fff8;font-size:16px}
+.qtyctrl button:disabled{opacity:.3;cursor:not-allowed}
+.qtyctrl strong{min-width:17px;text-align:center;font-size:13px;color:#efffff}
+.breakdown{margin:14px 0 12px;padding:13px;background:#071a28;border:1px solid #275163;border-radius:14px}
+.breakrow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #14354a;padding:7px 0;font-size:12px;color:#b9d2de}
+.breakrow:last-child{border-bottom:none}.breakrow span:last-child{font-weight:800;color:#e3f7ff}.breakrow.total{font-size:15px;border-top:1px solid #286174;margin-top:8px;padding-top:11px;color:white}
+.budgetNote{color:#93bccb;font-size:11.5px;line-height:1.65;border-left:3px solid #4de5da;padding:6px 0 6px 12px;margin-top:11px}
+.tweak{border:1px solid #285269;background:#0c2637;border-radius:12px;margin-top:14px;padding:11px}
+.tweak summary{cursor:pointer;font-weight:800;color:#d5f2f3;font-size:12px}
+.priceInputs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.priceInputs label{font-size:11px;color:#b0cddb}.priceInputs input{display:block;width:100%;background:#081b2a;border:1px solid #366078;border-radius:9px;padding:8px;color:white;margin-top:5px}
+.quoteBtn{border:1px solid #228c91;border-radius:10px;background:#113a42;color:#b9fffc;padding:10px 12px;font-size:12px;font-weight:800}
+#stationCount{max-width:100%;background:#071c2b;border:1px solid #376274;border-radius:9px;color:#edfbff;padding:7px 8px}
+.quoteActions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+@media(max-width:780px){.sensorPriceList,.priceInputs{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">◈</div>
+    <div>
+      <h1>Water<span class="sea">2Data</span></h1>
+      <small id="brandTag">Decapod · Donor device simulator & business model</small>
+    </div>
+  </div>
+  <div class="top">
+    <div class="badge" id="badge1">ESP32 · ADS Module · Python · Telegram/App</div>
+    <div class="switch"><button id="btnHy" class="active">ՀԱՅ</button><button id="btnEn">EN</button></div>
+  </div>
+</header>
+
+<div class="wrapper">
+  <aside class="sidebar">
+    <button class="navbtn active" data-tab="overview"><span class="ico">⌂</span><span id="navOverview">Ընդհանուր</span></button>
+    <button class="navbtn" data-tab="simulator"><span class="ico">◔</span><span id="navSimulator">Սարքի սիմուլյացիա</span></button>
+    <button class="navbtn" data-tab="architecture"><span class="ico">⚙</span><span id="navArchitecture">Ինչպես է աշխատում</span></button>
+    <button class="navbtn" data-tab="business"><span class="ico">▣</span><span id="navBusiness">Բիզնես մոդել</span></button>
+    <button class="navbtn" data-tab="usecases"><span class="ico">◎</span><span id="navUsecases">Օգտագործման սցենարներ</span></button>
+    <div class="foot" id="sideFoot">Սա դոնորներին և գործընկերներին ներկայացնելու համար նախատեսված ցուցադրական սիմուլյացիա է։ Սարքի արտաքին տրամաբանությունը մոտեցված է իրական նախատիպին, իսկ ներքին սխեման, գրաֆիկները և թվերը ցուցադրական են։</div>
+  </aside>
+
+  <main class="content">
+    <section id="tab-overview" class="tab">
+      <div class="hero">
+        <div>
+          <div class="eyebrow" id="heroEyebrow">WATER2DATA · HARDWARE PRODUCT</div>
+          <h2 id="heroTitle">Decapod — ջրի որակի մոնիթորինգի խելացի սարք</h2>
+          <p id="heroText">Water2Data-ի Decapod սարքը նախատեսված է գետերի, լճերի, ջրամբարների և ձկնաբուծարանների ջրի որակի մոնիթորինգի համար։ Այս տարբերակում սարքը ներկայացված է առանց արևային պանելների՝ որպես կոմպակտ, սուզվող/կիսասուզվող հանգույց։</p>
+          <div class="cta-row">
+            <button class="cta primary" onclick="openTab('simulator')" id="ctaSim">Բացել սիմուլյացիան</button>
+            <button class="cta" onclick="openTab('business')" id="ctaBiz">Տեսնել ձեռքբերման մոդելը</button>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="val">ESP32</div><div class="lab" id="kpi1">Կառավարման միջուկ</div><div class="sub" id="kpi1s">Տվյալների ընթերցում և ուղարկում</div></div>
+            <div class="kpi"><div class="val">ADS</div><div class="lab" id="kpi2">Մոդուլ</div><div class="sub" id="kpi2s">Անալոգ սենսորների ընթերցում</div></div>
+            <div class="kpi"><div class="val">Python</div><div class="lab" id="kpi3">Backend</div><div class="sub" id="kpi3s">Վերլուծություն, պահպանում, ավտոմատացում</div></div>
+            <div class="kpi"><div class="val">Bot / App</div><div class="lab" id="kpi4">Օգտատիրոջ հասանելիություն</div><div class="sub" id="kpi4s">Telegram bot կամ հավելված</div></div>
+          </div>
+        </div>
+        <div class="panel" style="align-self:stretch">
+          <h3 id="overviewDeviceTitle">Սարքի հիմնական գաղափարը</h3>
+          <p class="subtext" id="overviewDeviceText">Վերին կորպուսի ներսում գտնվում են էլեկտրոնային բաղադրիչները և կապի հանգույցը, իսկ ներքևի ձողերի ծայրերում՝ սենսորները, որոնք չափում են ջրի պարամետրերը և տվյալները փոխանցում կենտրոնական համակարգին։</p>
+          <div class="rowcards" style="margin-top:14px">
+            <div class="mini"><h5 id="mini1t">Կիրառում</h5><p id="mini1p">Գետեր, լճեր, ջրամբարներ, ձկնաբուծարաններ, հետազոտական նախագծեր։</p></div>
+            <div class="mini"><h5 id="mini2t">Տվյալների ուղի</h5><p id="mini2p">Sensor → ADS → ESP32 → Python backend → Telegram / App / Dashboard։</p></div>
+            <div class="mini"><h5 id="mini3t">Դոնորների արժեքը</h5><p id="mini3p">Կարելի է ֆինանսավորել պիլոտ, կայանների տեղադրում, տվյալների հարթակ և կարողությունների զարգացում։</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-simulator" class="tab hidden">
+      <div class="simLayout">
+        <div class="device-stage">
+          <div class="device-header">
+            <div>
+              <div class="eyebrow" id="simEyebrow">Interactive digital twin</div>
+              <h3 id="simTitle">Սարքի ինտերակտիվ սիմուլյացիա</h3>
+              <div class="subtext" id="simSub">Փոխիր ռեժիմը, դիտիր սարքի դիրքը ջրում և վերահսկիր չափվող պարամետրերը։</div>
+            </div>
+            <div class="device-tools">
+              <div class="tabs">
+                <button class="pillbtn active" id="viewBtnNormal" onclick="setDeviceView('normal')">Տեսք</button>
+                <button class="pillbtn" id="viewBtnOpen" onclick="setDeviceView('open')">Բացված</button>
+                <button class="pillbtn" id="viewBtnWater" onclick="setDeviceView('water')">Ջրում</button>
+              </div>
+              <div class="zoom-tools" aria-label="device zoom controls">
+                <button class="zoom-btn" onclick="changeZoom(-.15)" title="Zoom out" aria-label="Zoom out">−</button>
+                <button class="zoom-btn" onclick="resetZoom()" id="zoomLevel" title="Reset zoom">100%</button>
+                <button class="zoom-btn" onclick="changeZoom(.15)" title="Zoom in" aria-label="Zoom in">+</button>
+                <button class="zoom-btn fullscreen-btn" onclick="toggleDeviceFullScreen()" id="fullScreenBtn" title="Fullscreen">⛶</button>
+              </div>
+            </div>
+          </div>
+          <div class="stage">
+            <div class="visualCol">
+            <div class="canvasWrap" id="canvasWrap">
+              <div class="stage-grid" aria-hidden="true"></div>
+              <div class="stage-halo" aria-hidden="true"></div>
+              <span class="device-caption" id="deviceCaption">Decapod • prototype concept</span>
+              <div class="deviceSpecPill" id="deviceSpecPill">4 sensors · no solar panel</div>
+              <svg id="deviceSvg" viewBox="104 8 430 535" xmlns="http://www.w3.org/2000/svg" aria-label="Decapod water monitoring device">
+<defs>
+ <linearGradient id="materialTop" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0%" stop-color="#05080d"/><stop offset="14%" stop-color="#10171c"/>
+  <stop offset="32%" stop-color="#232a2e"/><stop offset="49%" stop-color="#2b3236"/>
+  <stop offset="64%" stop-color="#151b20"/><stop offset="86%" stop-color="#0d1217"/><stop offset="100%" stop-color="#04070c"/>
+ </linearGradient>
+ <linearGradient id="topShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d9da6" stop-opacity=".42"/><stop offset=".12" stop-color="#3c454b" stop-opacity=".16"/><stop offset=".85" stop-color="#030609" stop-opacity="0"/><stop offset="1" stop-color="#010305" stop-opacity=".25"/></linearGradient>
+ <linearGradient id="rimShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#030607"/><stop offset=".17" stop-color="#1a242a"/><stop offset=".48" stop-color="#31383d"/><stop offset=".65" stop-color="#1b2228"/><stop offset=".92" stop-color="#080d12"/><stop offset="1" stop-color="#020406"/></linearGradient>
+ <linearGradient id="rimShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8b4bc" stop-opacity=".17"/><stop offset=".45" stop-color="#141b20" stop-opacity=".08"/><stop offset="1" stop-color="#030507" stop-opacity=".35"/></linearGradient>
+ <linearGradient id="rod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#020405"/><stop offset=".2" stop-color="#111a20"/><stop offset=".35" stop-color="#222c34"/><stop offset=".5" stop-color="#161e25"/><stop offset=".72" stop-color="#090f14"/><stop offset="1" stop-color="#010204"/></linearGradient>
+ <linearGradient id="metalTip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#333f48"/><stop offset=".18" stop-color="#a9bbc4"/><stop offset=".44" stop-color="#d6e8ee"/><stop offset=".65" stop-color="#788f9b"/><stop offset=".86" stop-color="#34444e"/><stop offset="1" stop-color="#10191f"/></linearGradient>
+ <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c6c61"/><stop offset=".5" stop-color="#0d473b"/><stop offset="1" stop-color="#09271f"/></linearGradient>
+ <filter id="deviceShadow" x="-40%" y="-30%" width="180%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="subtleGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="skinTexture" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".43" numOctaves="3" seed="3" result="noise"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".095"/></feComponentTransfer></filter>
+</defs>
+<ellipse cx="319" cy="515" rx="121" ry="19" fill="#02070c" opacity=".72" filter="url(#deviceShadow)"/>
+<g id="sensorsGroup"></g>
+<g id="normalGroup">
+  <path d="M171 196 C184 150 199 102 231 79 C262 51 309 47 327 47 C378 47 422 79 443 137 Q457 173 465 196 Q460 216 449 223 Q318 238 190 223 Q174 214 171 196Z" fill="url(#materialTop)" stroke="#3b454a" stroke-width="2"/>
+  <path d="M173 197 C183 149 202 101 230 79 C265 46 356 35 401 85 C429 116 443 154 465 196" fill="none" stroke="#b0c0c8" stroke-width="1.2" opacity=".13"/>
+  <path d="M171 196 C184 150 199 102 231 79 C262 51 309 47 327 47 C378 47 422 79 443 137 Q457 173 465 196 Q460 216 449 223 Q318 238 190 223 Q174 214 171 196Z" fill="url(#topShine)"/>
+  <path d="M183 196 Q319 184 454 196" fill="none" stroke="#0a1118" stroke-width="7" opacity=".6"/>
+  <path d="M178 195 Q317 209 460 195" fill="none" stroke="#536269" stroke-width="1.1" opacity=".25"/>
+  <path d="M155 231 Q165 211 199 210 Q319 195 438 210 Q482 217 485 233 L483 271 C468 311 408 330 318 329 C229 330 166 312 154 273Z" fill="url(#rimShade)" stroke="#3d464e" stroke-width="2.2"/>
+  <path d="M155 231 Q165 211 199 210 Q319 195 438 210 Q482 217 485 233 L483 271 C468 311 408 330 318 329 C229 330 166 312 154 273Z" fill="url(#rimShine)"/>
+  <path d="M158 234 Q319 215 481 233" fill="none" stroke="#9eaeb6" opacity=".12" stroke-width="1.5"/>
+  <path d="M171 284 Q319 305 467 284" fill="none" stroke="#000" stroke-width="6" opacity=".3"/>
+  <path d="M180 300 Q319 338 457 301" fill="none" stroke="#55646b" stroke-width="1" opacity=".18"/>
+  <g opacity=".36"><circle cx="183" cy="252" r="2.5" fill="#87969d"/><circle cx="452" cy="252" r="2.5" fill="#87969d"/></g>
+  <path d="M210 115 C227 88 245 77 269 66" fill="none" stroke="#bfc4c9" stroke-opacity=".085" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="openGroup" style="display:none">
+  <g transform="translate(0,-80)">
+   <path d="M171 196 C184 150 199 102 231 79 C262 51 309 47 327 47 C378 47 422 79 443 137 Q457 173 465 196 Q460 216 449 223 Q318 238 190 223 Q174 214 171 196Z" fill="url(#materialTop)" stroke="#53636c" stroke-width="2"/>
+   <path d="M171 196 C184 150 199 102 231 79 C262 51 309 47 327 47 C378 47 422 79 443 137 Q457 173 465 196 Q460 216 449 223 Q318 238 190 223 Q174 214 171 196Z" fill="url(#topShine)"/>
+  </g>
+  <path d="M205 206 Q319 185 434 206" fill="none" stroke="#7ddbbf" stroke-opacity=".28" stroke-width="4" stroke-dasharray="7 8"/>
+  <rect x="230" y="218" width="181" height="39" rx="5" fill="url(#pcb)" stroke="#6bc4a6" stroke-width="1.4"/>
+  <g stroke="#73d2b8" stroke-width="1" opacity=".7" fill="none"><path d="M247 235 H284 V249 H318"/><path d="M251 247 H285 V227 H320"/><path d="M362 232 H397"/><path d="M336 248 H384"/></g>
+  <rect x="273" y="227" width="47" height="23" rx="3" fill="#111a23" stroke="#64787d"/><rect x="327" y="227" width="27" height="21" rx="3" fill="#1b262e" stroke="#617f87"/>
+  <rect x="243" y="229" width="16" height="8" rx="2" fill="#819299"/><circle cx="385" cy="232" r="3.2" fill="#5ee6b6"/>
+  <g stroke="#aebfc3" stroke-width="3"><path d="M242 257V292"/><path d="M395 257V292"/></g>
+  <path d="M155 290 Q165 270 199 270 Q319 255 438 270 Q482 277 485 293 L483 323 C468 363 408 373 318 373 C229 373 166 362 154 327Z" fill="url(#rimShade)" stroke="#465760" stroke-width="2"/>
+  <path d="M155 290 Q165 270 199 270 Q319 255 438 270 Q482 277 485 293" fill="none" stroke="#a8b7be" stroke-opacity=".22" stroke-width="1.3"/>
+</g>
+</svg>
+              <div class="waterline" id="waterline"></div>
+            </div>
+            <div class="device-legend">
+              <div class="callout c1" id="call1"><strong>Էլեկտրոնիկա</strong><span id="call1text">Վերին կորպուսի ներսում՝ ESP32, ADS module, կապի հանգույց։</span></div>
+              <div class="callout c2" id="call2"><strong>Տվյալների միջուկ</strong><span id="call2text">Սենսորներից եկող անալոգ ազդանշանների ընթերցում, նախնական մշակում և ուղարկում։</span></div>
+              <div class="callout c3" id="call3"><strong>Սենսորներ</strong><span id="call3text">Ստորին ձողերի ծայրերում՝ ջրի մեջ աշխատող չափիչ հանգույցներ։</span></div>
+            </div>
+            </div>
+            <div class="sidebarCard">
+              <div class="metric"><div class="row"><div class="name" id="statusLabel">Կարգավիճակ</div><div class="value good" id="statusText">Normal</div></div><div class="bar"><span id="statusBar" style="width:78%"></span></div></div>
+              <div class="metric spark"><div class="row"><div class="name" id="sparkLabel">Վերջին փոխանցումներ</div><div class="name" id="sparkEvery">յուրաքանչյուր 15 րոպե</div></div><svg id="sparkSvg" viewBox="0 0 260 76"></svg></div>
+              <div class="metric"><div class="row"><div class="name" id="alertsLabel">Ծանուցում</div><div class="name warn" id="alertsText">չկա</div></div><p class="subtext" id="alertsDesc" style="margin:8px 0 0">Տվյալները կարող են հայտնվել Telegram bot-ում կամ առանձին հավելվածում։</p></div>
+              <div class="metric"><div class="row"><div class="name" id="modeLabel">Սցենար</div><div class="name" id="scenarioText">Սովորական</div></div><div class="cta-row" style="margin-top:10px"><button class="pillbtn active scenarioBtn" data-scenario="normal">Normal</button><button class="pillbtn scenarioBtn" data-scenario="oxygen">DO Drop</button><button class="pillbtn scenarioBtn" data-scenario="pollution">Pollution</button></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 id="metricsTitle">Չափվող պարամետրեր</h3>
+          <div class="subtext" id="metricsSub">Ստորև փոխիր ցուցանիշները և տես՝ ինչպես է փոխվում սարքի վիճակը։</div>
+          <div class="controls" style="margin-top:14px">
+            <div class="control"><label><span id="labTemp">Ջերմաստիճան</span><b><span id="vTemp">14.2</span> °C</b></label><input id="sTemp" type="range" min="0" max="35" step="0.1" value="14.2"></div>
+            <div class="control"><label><span id="labPh">pH</span><b><span id="vPh">7.6</span></b></label><input id="sPh" type="range" min="4" max="10" step="0.1" value="7.6"></div>
+            <div class="control"><label><span id="labDo">Լուծված թթվածին</span><b><span id="vDo">8.1</span> mg/L</b></label><input id="sDo" type="range" min="0" max="14" step="0.1" value="8.1"></div>
+            <div class="control"><label><span id="labEc">Էլ․ հաղորդականություն</span><b><span id="vEc">325</span> µS/cm</b></label><input id="sEc" type="range" min="50" max="1200" step="1" value="325"></div>
+            <div class="control"><label><span id="labNo3">Նիտրատ</span><b><span id="vNo3">4.3</span> mg/L</b></label><input id="sNo3" type="range" min="0" max="40" step="0.1" value="4.3"></div>
+            <div class="control"><label><span id="labNh4">Ամոնիում</span><b><span id="vNh4">0.18</span> mg/L</b></label><input id="sNh4" type="range" min="0" max="10" step="0.01" value="0.18"></div>
+          </div>
+          <div class="rowcards" style="margin-top:15px">
+            <div class="mini"><h5 id="m1t">Առաջարկվող սենսորներ</h5><p id="m1p">Temperature, pH, EC, DO, NO3, NH4։ Ըստ պահանջի կարող են ավելանալ այլ ցուցանիշներ։</p></div>
+            <div class="mini"><h5 id="m2t">Հաղորդում</h5><p id="m2p">Wi-Fi / 4G / LoRa հնարավոր տարբերակներ՝ ըստ վայրի և ենթակառուցվածքի։</p></div>
+            <div class="mini"><h5 id="m3t">Արտածում</h5><p id="m3p">Telegram bot, Web dashboard կամ բջջային հավելված՝ շահառուի կարիքից կախված։</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-architecture" class="tab hidden">
+      <div class="panel">
+        <div class="eyebrow" id="archEyebrow">System architecture</div>
+        <h3 id="archTitle">Ինչպես է աշխատում Decapod սարքը</h3>
+        <p class="subtext" id="archText">Այս տարբերակում ներկայացված է հենց ձեր սարքի տրամաբանությանը մոտ շղթան՝ անալոգ սենսորներ, ADS module, ESP32, Python backend և վերջնական ծանուցում Telegram bot-ում կամ առանձին հավելվածում։</p>
+        <div class="flow" style="margin-top:16px">
+          <div class="node"><div class="icon">💧</div><h5 id="f1t">Սենսորներ</h5><p id="f1p">Ջրի պարամետրերի չափում սուզված հանգույցներում</p></div>
+          <div class="node"><div class="icon">▤</div><h5 id="f2t">ADS module</h5><p id="f2p">Անալոգ սենսորների սիգնալի ընթերցում և թվայնացում</p></div>
+          <div class="node"><div class="icon">⚡</div><h5 id="f3t">ESP32</h5><p id="f3p">Տվյալների հավաքում, նախնական մշակում, կապի կառավարում</p></div>
+          <div class="node"><div class="icon">🐍</div><h5 id="f4t">Python backend</h5><p id="f4p">Տվյալների ընդունում, պահպանում, հաշվարկներ, alert logic</p></div>
+          <div class="node"><div class="icon">📱</div><h5 id="f5t">Telegram / App</h5><p id="f5p">Օգտատիրոջ դիտարկում, ծանուցումներ, պատմական տվյալներ</p></div>
+        </div>
+        <div class="two-col" style="margin-top:18px">
+          <div class="cardlist">
+            <div class="item"><h5 id="tech1t">Սարքի ներսում</h5><p id="tech1p">Վերին կորպուսի տակ գտնվում է հիմնական պլատան։ Այն կապում է սենսորները, ADS module-ը և ESP32 միկրոկոնտրոլերը։</p></div>
+            <div class="item"><h5 id="tech2t">Տվյալների ուղարկում</h5><p id="tech2p">ESP32-ը չափումները ուղարկում է backend՝ ըստ տեղանքի հնարավոր Wi‑Fi/4G/LoRa ենթակառուցվածքի։</p></div>
+            <div class="item"><h5 id="tech3t">Վերլուծություն</h5><p id="tech3p">Python-ով կառուցված backend-ը պահպանում է տվյալները, հաշվարկում շեմերի խախտումները և ձևավորում ծանուցումներ։</p></div>
+          </div>
+          <div class="cardlist">
+            <div class="item"><h5 id="tech4t">Տեսանելիություն</h5><p id="tech4p">Տվյալները կարելի է ստանալ Telegram bot-ով, իսկ նույն տրամաբանությունը հեշտ է ներկայացնել նաև որպես առանձին mobile/web app։</p></div>
+            <div class="item"><h5 id="tech5t">Ըստ պահանջի</h5><p id="tech5p">Սենսորների փաթեթը, ուղարկման հաճախականությունը, հաղորդման եղանակը և dashboard-ը հարմարեցվում են յուրաքանչյուր կազմակերպության կարիքին։</p></div>
+            <div class="item"><h5 id="tech6t">Դոնորական միջամտություն</h5><p id="tech6p">Դոնորը կարող է ֆինանսավորել սարքերի պատրաստում, պիլոտային տեղադրում, backend-ի զարգացում, app-ի կառուցում կամ տվյալների հարթակը։</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-business" class="tab hidden">
+      <div class="business-grid">
+        <div class="panel">
+          <div class="eyebrow" id="bizEyebrow">Acquisition model</div>
+          <h3 id="bizTitle">Ձեռքբերման և բիզնես մոդելի սիմուլյացիա</h3>
+          <p class="subtext" id="bizSub">Ընտրիր կազմակերպության տեսակը և անհրաժեշտ բաղադրիչները՝ տեսնելու համար, թե ինչ տեսակի առաջարկ է նպատակահարմար։</p>
+          <div class="selrow">
+            <div class="select"><label id="orgTypeLab">Կազմակերպության տեսակ</label><select id="orgType"><option value="research">Հետազոտական / համալսարան</option><option value="government">Պետական / բնապահպանական մարմին</option><option value="fishfarm">Ձկնաբուծարան</option><option value="ngo">ՀԿ / donor-funded pilot</option></select></div>
+            <div class="select"><label id="scaleLab">Մասշտաբ</label><select id="scale"><option value="pilot">Պիլոտ (1–2 կայան)</option><option value="small">Փոքր ներդրում (3–5 կայան)</option><option value="network">Ցանց (6+ կայան)</option></select></div>
+          </div>
+
+          <div class="sensorSectionTitle"><span id="sensorSectionLabel">Ընտրիր սենսորներն ու քանակը</span><small id="sensorCounter">4 սենսոր</small></div>
+          <p class="subtext" id="sensorSectionIntro">Քանակները փոխելիս փոխվում են սարքի չափիչ ձողերի թիվը և հաշվարկվող գինը։</p>
+          <div class="sensorPriceList" id="sensorPriceList"></div>
+          <div class="v3notice" id="sensorLimit" role="status" aria-live="polite">Մինչև 10 չափիչ հանգույց՝ մեկ սարքում (ցուցադրական սահմանափակում)։</div>
+          <div class="selrow" style="grid-template-columns:1fr 1fr; margin-top:13px">
+            <div class="select"><label id="stationCountLabel" for="stationCount">Սարքերի քանակ</label><input type="number" id="stationCount" min="1" max="30" step="1" value="1"/></div>
+            <div class="select"><label id="activeModulesLabel">Ընտրված սենսորներ</label><div id="activeModules" style="font-size:22px;font-weight:900;color:var(--cyan);margin-top:5px">4</div></div>
+          </div>
+          <div class="checklist">
+            <div class="subtext" id="needsLab" style="margin-bottom:8px">Նշիր պահանջվող բաղադրիչները</div>
+            <div class="options">
+              <label><input type="checkbox" value="dashboard" checked> <span id="need1">Վեբ/բջջային dashboard</span></label>
+              <label><input type="checkbox" value="alerts" checked> <span id="need2">Alert-ներ / Telegram</span></label>
+              <label><input type="checkbox" value="installation" checked> <span id="need3">Տեղադրում և մեկնարկ</span></label>
+              <label><input type="checkbox" value="training"> <span id="need4">Թիմի վերապատրաստում</span></label>
+              <label><input type="checkbox" value="multisite"> <span id="need5">Բազմակետ մոնիթորինգ</span></label>
+              <label><input type="checkbox" value="maintenance"> <span id="need6">Սպասարկում / support</span></label>
+            </div>
+          </div>
+          <table class="table">
+            <thead><tr><th id="tCol1">Մոդելի տեսակ</th><th id="tCol2">Ինչ է ներառում</th></tr></thead>
+            <tbody>
+              <tr><td id="r1c1">Hardware + Setup</td><td id="r1c2">Սարք, սենսորային փաթեթ, տեղադրում, նախնական կարգավորում</td></tr>
+              <tr><td id="r2c1">Hardware + Data Service</td><td id="r2c2">Սարք + backend, dashboard, պատմական տվյալներ, ծանուցումներ</td></tr>
+              <tr><td id="r3c1">Pilot Sponsorship</td><td id="r3c2">Դոնորի կողմից ֆինանսավորված փորձնական տեղադրում և ազդեցության գնահատում</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <div class="summary">
+            <div class="eyebrow" id="recEyebrow">Recommended package</div>
+            <h3 id="recTitle">Առաջարկվող փաթեթ</h3>
+            <div class="price" id="recPrice">$1,500 + $200/mo</div>
+            <div class="subtext" id="priceSummaryMeta" style="margin:4px 0 12px;color:#c4f2ef;font-weight:800"></div>
+            <div class="breakdown" id="quoteBreakdown"></div>
+            <div class="subtext" id="recDesc">Սկզբնական հենանիշ՝ մեկ սարքի համար, ելնելով նախորդ pitch deck-ի աշխատանքային գնահատումից։ Կարելի է հարմարեցնել ըստ սենսորների, կապի և ծրագրային պահանջների։</div>
+            <div class="tagrow" style="margin-top:12px" id="tagRow"></div>
+            <p class="budgetNote" id="budgetNote"></p>
+            <details class="tweak" id="editAssumptions">
+              <summary id="assumptionsTitle">Փոփոխել գնային ենթադրությունները (USD)</summary>
+              <div class="priceInputs" id="priceAssumptions">
+                <label id="baseHardwareText">Էլեկտրոնային հիմք + կորպուս<input id="baseHardware" type="number" min="0" value="780" /></label>
+                <label id="monthlyServiceText">Տվյալների ծառայություն / սարք / ամիս<input id="monthlyService" type="number" min="0" value="200" /></label>
+              </div>
+            </details>
+            <div class="quoteActions"><button class="quoteBtn" id="downloadQuote" type="button">↓ CSV</button><button class="quoteBtn" id="viewConfiguredDevice" type="button">◉ Սարքի տեսքը</button></div>
+
+            <ul class="list" id="recList"></ul>
+          </div>
+          <div class="two-col" style="margin-top:16px">
+            <div class="item"><h5 id="donor1t">Դոնորի համար հարմար տարբերակ</h5><p id="donor1p">Ֆինանսավորել 1–3 կայան, տվյալների հարթակի զարգացում և պիլոտի արդյունքների չափում՝ որպես ցուցադրական նախագիծ։</p></div>
+            <div class="item"><h5 id="donor2t">Կազմակերպության համար հարմար տարբերակ</h5><p id="donor2p">Ստանալ սարքավորում + dashboard + alerts + աջակցություն՝ ըստ տեղադրման նպատակի։</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-usecases" class="tab hidden">
+      <div class="panel">
+        <div class="eyebrow" id="useEyebrow">Use cases</div>
+        <h3 id="useTitle">Որտե՞ղ և ինչպե՞ս կարող է կիրառվել</h3>
+        <div class="rowcards" style="margin-top:14px">
+          <div class="mini"><h5 id="u1t">Հետազոտական նախագծեր</h5><p id="u1p">Համալսարաններ և գիտական թիմեր կարող են օգտագործել սարքը դաշտային տվյալների հավաքման և փորձարարական հետազոտությունների համար։</p></div>
+          <div class="mini"><h5 id="u2t">Պետական մոնիթորինգ</h5><p id="u2p">Կարելի է տեղադրել գետերի, լճերի և ջրամբարների կարևոր կետերում՝ շարունակական մոնիթորինգի համար։</p></div>
+          <div class="mini"><h5 id="u3t">Ձկնաբուծարան</h5><p id="u3p">Ահազանգեր լուծված թթվածնի անկման, pH-ի շեղումների կամ ամոնիումի աճի դեպքում։</p></div>
+        </div>
+        <div class="two-col" style="margin-top:16px">
+          <div class="item"><h5 id="u4t">Դոնորական ծրագրեր</h5><p id="u4p">Հնարավոր է ստեղծել պիլոտային ցանց և հետո ընդլայնել այն՝ ներառելով տեղական կառույցներ, դպրոցներ կամ համայնքներ։</p></div>
+          <div class="item"><h5 id="u5t">Հավելված կամ bot</h5><p id="u5p">Թեև այսօր տեսանելիությունը կարող է լինել Telegram bot-ում, նույն ճարտարապետությունը կարող է ներկայացվել որպես full application՝ դոնորների համար ավելի հասկանալի ձևով։</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer id="footerNote">Note: Simulation for presentation purposes. Device geometry is inspired by the provided prototype photo; internal architecture and data values are explanatory, not engineering documentation.</footer>
+
+<script>
+const I18N = {
+  hy: {
+    brandTag:'Decapod · Դոնորների համար սարքի սիմուլյացիա և բիզնես մոդել', badge1:'ESP32 · ADS մոդուլ · Python · Telegram/App',
+    navOverview:'Ընդհանուր', navSimulator:'Սարքի սիմուլյացիա', navArchitecture:'Ինչպես է աշխատում', navBusiness:'Բիզնես մոդել', navUsecases:'Օգտագործման սցենարներ',
+    sideFoot:'Սա դոնորներին և գործընկերներին ներկայացնելու համար նախատեսված ցուցադրական սիմուլյացիա է։ Սարքի արտաքին տրամաբանությունը մոտեցված է իրական նախատիպին, իսկ ներքին սխեման, գրաֆիկները և թվերը ցուցադրական են։',
+    heroEyebrow:'WATER2DATA · ՍԱՐՔԱՎՈՐՈՒՄ', heroTitle:'Decapod — ջրի որակի մոնիթորինգի խելացի սարք', heroText:'Water2Data-ի Decapod սարքը նախատեսված է գետերի, լճերի, ջրամբարների և ձկնաբուծարանների ջրի որակի մոնիթորինգի համար։ Այս տարբերակում սարքը ներկայացված է առանց արևային պանելների՝ որպես կոմպակտ, սուզվող/կիսասուզվող հանգույց։', ctaSim:'Բացել սիմուլյացիան', ctaBiz:'Տեսնել ձեռքբերման մոդելը',
+    kpi1:'Կառավարման միջուկ', kpi1s:'Տվյալների ընթերցում և ուղարկում', kpi2:'Մոդուլ', kpi2s:'Անալոգ սենսորների ընթերցում', kpi3:'Backend', kpi3s:'Վերլուծություն, պահպանում, ավտոմատացում', kpi4:'Օգտատիրոջ հասանելիություն', kpi4s:'Telegram bot կամ հավելված',
+    overviewDeviceTitle:'Decapod սարքի հիմնական գաղափարը', overviewDeviceText:'Վերին կորպուսի ներսում գտնվում են էլեկտրոնային բաղադրիչները և կապի հանգույցը, իսկ ներքևի ձողերի ծայրերում՝ սենսորները, որոնք չափում են ջրի պարամետրերը և տվյալները փոխանցում կենտրոնական համակարգին։',
+    mini1t:'Կիրառում', mini1p:'Գետեր, լճեր, ջրամբարներ, ձկնաբուծարաններ, հետազոտական նախագծեր։', mini2t:'Տվյալների ուղի', mini2p:'Sensor → ADS → ESP32 → Python backend → Telegram / App / Dashboard։', mini3t:'Դոնորների արժեքը', mini3p:'Կարելի է ֆինանսավորել պիլոտ, կայանների տեղադրում, տվյալների հարթակ և կարողությունների զարգացում։',
+    simEyebrow:'Ինտերակտիվ թվային երկվորյակ', simTitle:'Decapod — ինտերակտիվ սիմուլյացիա', simSub:'Փոխիր ռեժիմը, դիտիր սարքի դիրքը ջրում և վերահսկիր չափվող պարամետրերը։', viewBtnNormal:'Տեսք', viewBtnOpen:'Բացված', viewBtnWater:'Ջրում',
+    call1:'Էլեկտրոնիկա', call1text:'Վերին կորպուսի ներսում՝ ESP32, ADS module, կապի հանգույց։', call2:'Տվյալների միջուկ', call2text:'Սենսորներից եկող անալոգ ազդանշանների ընթերցում, նախնական մշակում և ուղարկում։', call3:'Սենսորներ', call3text:'Ստորին ձողերի ծայրերում՝ ջրի մեջ աշխատող չափիչ հանգույցներ։',
+    statusLabel:'Կարգավիճակ', sparkLabel:'Վերջին փոխանցումներ', sparkEvery:'յուրաքանչյուր 15 րոպե', alertsLabel:'Ծանուցում', alertsDesc:'Տվյալները կարող են հայտնվել Telegram bot-ում կամ առանձին հավելվածում։', alertsNone:'չկա', modeLabel:'Սցենար', scenarioNormal:'Սովորական', scenarioOxygen:'Թթվածնի անկում', scenarioPollution:'Աղտոտում',
+    metricsTitle:'Չափվող պարամետրեր', metricsSub:'Ստորև փոխիր ցուցանիշները և տես՝ ինչպես է փոխվում սարքի վիճակը։', labTemp:'Ջերմաստիճան', labPh:'pH', labDo:'Լուծված թթվածին', labEc:'Էլ․ հաղորդականություն', labNo3:'Նիտրատ', labNh4:'Ամոնիում',
+    m1t:'Առաջարկվող սենսորներ', m1p:'Temperature, pH, EC, DO, NO3, NH4։ Ըստ պահանջի կարող են ավելանալ այլ ցուցանիշներ։', m2t:'Հաղորդում', m2p:'Wi-Fi / 4G / LoRa հնարավոր տարբերակներ՝ ըստ վայրի և ենթակառուցվածքի։', m3t:'Արտածում', m3p:'Telegram bot, Web dashboard կամ բջջային հավելված՝ շահառուի կարիքից կախված։',
+    archEyebrow:'Համակարգի ճարտարապետություն', archTitle:'Ինչպես է աշխատում Decapod սարքը', archText:'Այս տարբերակում ներկայացված է հենց ձեր սարքի տրամաբանությանը մոտ շղթան՝ անալոգ սենսորներ, ADS module, ESP32, Python backend և վերջնական ծանուցում Telegram bot-ում կամ առանձին հավելվածում։',
+    f1t:'Սենսորներ', f1p:'Ջրի պարամետրերի չափում սուզված հանգույցներում', f2t:'ADS մոդուլ', f2p:'Անալոգ սենսորների սիգնալի ընթերցում և թվայնացում', f3t:'ESP32', f3p:'Տվյալների հավաքում, նախնական մշակում, կապի կառավարում', f4t:'Python backend', f4p:'Տվյալների ընդունում, պահպանում, հաշվարկներ, alert logic', f5t:'Telegram / App', f5p:'Օգտատիրոջ դիտարկում, ծանուցումներ, պատմական տվյալներ',
+    tech1t:'Սարքի ներսում', tech1p:'Վերին կորպուսի տակ գտնվում է հիմնական պլատան։ Այն կապում է սենսորները, ADS module-ը և ESP32 միկրոկոնտրոլերը։', tech2t:'Տվյալների ուղարկում', tech2p:'ESP32-ը չափումները ուղարկում է backend՝ ըստ տեղանքի հնարավոր Wi‑Fi/4G/LoRa ենթակառուցվածքի։', tech3t:'Վերլուծություն', tech3p:'Python-ով կառուցված backend-ը պահպանում է տվյալները, հաշվարկում շեմերի խախտումները և ձևավորում ծանուցումներ։', tech4t:'Տեսանելիություն', tech4p:'Տվյալները կարելի է ստանալ Telegram bot-ով, իսկ նույն տրամաբանությունը հեշտ է ներկայացնել նաև որպես առանձին mobile/web app։', tech5t:'Ըստ պահանջի', tech5p:'Սենսորների փաթեթը, ուղարկման հաճախականությունը, հաղորդման եղանակը և dashboard-ը հարմարեցվում են յուրաքանչյուր կազմակերպության կարիքին։', tech6t:'Դոնորական միջամտություն', tech6p:'Դոնորը կարող է ֆինանսավորել սարքերի պատրաստում, պիլոտային տեղադրում, backend-ի զարգացում, app-ի կառուցում կամ տվյալների հարթակը։',
+    bizEyebrow:'Ձեռքբերման մոդել', bizTitle:'Decapod — ձեռքբերման և բիզնես մոդելի սիմուլյացիա', bizSub:'Ընտրիր կազմակերպության տեսակը և անհրաժեշտ բաղադրիչները՝ տեսնելու համար, թե ինչ տեսակի առաջարկ է նպատակահարմար։', orgTypeLab:'Կազմակերպության տեսակ', scaleLab:'Մասշտաբ', needsLab:'Նշիր պահանջվող բաղադրիչները', need1:'Վեբ/բջջային dashboard', need2:'Alert-ներ / Telegram', need3:'Տեղադրում և մեկնարկ', need4:'Թիմի վերապատրաստում', need5:'Բազմակետ մոնիթորինգ', need6:'Սպասարկում / support',
+    tCol1:'Մոդելի տեսակ', tCol2:'Ինչ է ներառում', r1c1:'Hardware + Setup', r1c2:'Սարք, սենսորային փաթեթ, տեղադրում, նախնական կարգավորում', r2c1:'Hardware + Data Service', r2c2:'Սարք + backend, dashboard, պատմական տվյալներ, ծանուցումներ', r3c1:'Pilot Sponsorship', r3c2:'Դոնորի կողմից ֆինանսավորված փորձնական տեղադրում և ազդեցության գնահատում', recEyebrow:'Առաջարկվող փաթեթ', recTitle:'Առաջարկվող փաթեթ', recDesc:'Սկզբնական հենանիշ՝ մեկ սարքի համար, ելնելով նախորդ pitch deck-ի աշխատանքային գնահատումից։ Կարելի է հարմարեցնել ըստ սենսորների, կապի և ծրագրային պահանջների։', donor1t:'Դոնորի համար հարմար տարբերակ', donor1p:'Ֆինանսավորել 1–3 կայան, տվյալների հարթակի զարգացում և պիլոտի արդյունքների չափում՝ որպես ցուցադրական նախագիծ։', donor2t:'Կազմակերպության համար հարմար տարբերակ', donor2p:'Ստանալ սարքավորում + dashboard + alerts + աջակցություն՝ ըստ տեղադրման նպատակի։',
+    useEyebrow:'Օգտագործման սցենարներ', useTitle:'Որտե՞ղ և ինչպե՞ս կարող է կիրառվել', u1t:'Հետազոտական նախագծեր', u1p:'Համալսարաններ և գիտական թիմեր կարող են օգտագործել սարքը դաշտային տվյալների հավաքման և փորձարարական հետազոտությունների համար։', u2t:'Պետական մոնիթորինգ', u2p:'Կարելի է տեղադրել գետերի, լճերի և ջրամբարների կարևոր կետերում՝ շարունակական մոնիթորինգի համար։', u3t:'Ձկնաբուծարան', u3p:'Ահազանգեր լուծված թթվածնի անկման, pH-ի շեղումների կամ ամոնիումի աճի դեպքում։', u4t:'Դոնորական ծրագրեր', u4p:'Հնարավոր է ստեղծել պիլոտային ցանց և հետո ընդլայնել այն՝ ներառելով տեղական կառույցներ, դպրոցներ կամ համայնքներ։', u5t:'Հավելված կամ bot', u5p:'Թեև այսօր տեսանելիությունը կարող է լինել Telegram bot-ում, նույն ճարտարապետությունը կարող է ներկայացվել որպես full application՝ դոնորների համար ավելի հասկանալի ձևով։',
+    footerNote:'Նշում․ Սիմուլյացիան նախատեսված է ներկայացման համար։ Սարքի արտաքին ձևը ոգեշնչված է ձեր նախատիպի լուսանկարից, իսկ ներքին ճարտարապետությունն ու տվյալների թվերը բացատրական են, ոչ թե ինժեներական փաստաթուղթ։',
+    optResearch:'Հետազոտական / համալսարան', optGovernment:'Պետական / բնապահպանական մարմին', optFishfarm:'Ձկնաբուծարան', optNgo:'ՀԿ / donor-funded pilot', scalePilot:'Պիլոտ (1–2 կայան)', scaleSmall:'Փոքր ներդրում (3–5 կայան)', scaleNetwork:'Ցանց (6+ կայան)'
+  },
+  en: {
+    brandTag:'Decapod · Donor device simulator & business model', badge1:'ESP32 · ADS module · Python · Telegram/App',
+    navOverview:'Overview', navSimulator:'Device Simulator', navArchitecture:'How It Works', navBusiness:'Business Model', navUsecases:'Use Cases',
+    sideFoot:'This is a presentation-oriented simulation for donors and partners. The outer device logic is inspired by the real prototype, while the internal diagram, charts, and values are illustrative.',
+    heroEyebrow:'WATER2DATA · HARDWARE PRODUCT', heroTitle:'Decapod — Smart Water Quality Monitoring Device', heroText:'Decapod is the Water2Data water-quality monitoring device designed for monitoring water quality in rivers, lakes, reservoirs, and fish farms. In this version the device is shown without solar panels, as a compact submerged / semi-submerged node.', ctaSim:'Open simulation', ctaBiz:'View acquisition model',
+    kpi1:'Control core', kpi1s:'Reading and transmitting data', kpi2:'Module', kpi2s:'Reading analog sensors', kpi3:'Backend', kpi3s:'Analysis, storage, automation', kpi4:'User access', kpi4s:'Telegram bot or application',
+    overviewDeviceTitle:'About Decapod', overviewDeviceText:'Inside the upper housing are the electronics and communications node, while sensor tips are placed at the ends of the lower rods to measure water parameters and send the data to the central system.',
+    mini1t:'Applications', mini1p:'Rivers, lakes, reservoirs, fish farms, and research projects.', mini2t:'Data path', mini2p:'Sensor → ADS → ESP32 → Python backend → Telegram / App / Dashboard.', mini3t:'Donor value', mini3p:'Funding can support pilots, station deployment, the data platform, and capacity building.',
+    simEyebrow:'Interactive digital twin', simTitle:'Decapod — Interactive Simulator', simSub:'Change the mode, view the device in water, and monitor the measured parameters.', viewBtnNormal:'View', viewBtnOpen:'Exploded', viewBtnWater:'In water',
+    call1:'Electronics', call1text:'Inside the upper housing: ESP32, ADS module, communications node.', call2:'Data core', call2text:'Reading analog sensor signals, initial processing, and transmission.', call3:'Sensors', call3text:'Measurement nodes working underwater at the ends of the lower rods.',
+    statusLabel:'Status', sparkLabel:'Recent transmissions', sparkEvery:'every 15 minutes', alertsLabel:'Alert', alertsDesc:'Data can be displayed in a Telegram bot or a separate application.', alertsNone:'none', modeLabel:'Scenario', scenarioNormal:'Normal', scenarioOxygen:'Oxygen drop', scenarioPollution:'Pollution',
+    metricsTitle:'Measured parameters', metricsSub:'Adjust the values below and see how the device status changes.', labTemp:'Temperature', labPh:'pH', labDo:'Dissolved oxygen', labEc:'Conductivity', labNo3:'Nitrate', labNh4:'Ammonium',
+    m1t:'Suggested sensors', m1p:'Temperature, pH, EC, DO, NO3, NH4. Additional parameters can be added upon request.', m2t:'Connectivity', m2p:'Possible Wi‑Fi / 4G / LoRa options depending on site conditions and infrastructure.', m3t:'Outputs', m3p:'Telegram bot, web dashboard, or mobile application depending on the beneficiary’s needs.',
+    archEyebrow:'System architecture', archTitle:'How the Decapod device works', archText:'This version reflects your actual device logic: analog sensors, ADS module, ESP32, Python backend, and final delivery through a Telegram bot or a dedicated application.',
+    f1t:'Sensors', f1p:'Measuring water parameters in submerged nodes', f2t:'ADS module', f2p:'Reading and digitizing analog sensor signals', f3t:'ESP32', f3p:'Data collection, pre-processing, connectivity management', f4t:'Python backend', f4p:'Data ingestion, storage, calculations, alert logic', f5t:'Telegram / App', f5p:'User view, alerts, and historical records',
+    tech1t:'Inside the device', tech1p:'Under the top housing sits the main board, linking the sensors, the ADS module, and the ESP32 microcontroller.', tech2t:'Data transmission', tech2p:'The ESP32 sends measurements to the backend through an available Wi‑Fi / 4G / LoRa infrastructure at the site.', tech3t:'Analysis', tech3p:'The Python-based backend stores the data, checks threshold violations, and generates alerts.', tech4t:'Visibility', tech4p:'Data may be viewed through a Telegram bot today, and the same logic can easily be presented as a separate mobile/web app.', tech5t:'Configurable by need', tech5p:'The sensor package, transmission frequency, connectivity method, and dashboard are tailored to each organization.', tech6t:'Donor intervention', tech6p:'A donor can fund device fabrication, pilot deployment, backend development, app development, or the data platform itself.',
+    bizEyebrow:'Acquisition model', bizTitle:'Decapod — Acquisition and Business Model', bizSub:'Select an organization type and required components to see what kind of offer is most suitable.', orgTypeLab:'Organization type', scaleLab:'Scale', needsLab:'Select required components', need1:'Web/mobile dashboard', need2:'Alerts / Telegram', need3:'Installation & commissioning', need4:'Team training', need5:'Multi-site monitoring', need6:'Maintenance / support',
+    tCol1:'Model type', tCol2:'What it includes', r1c1:'Hardware + Setup', r1c2:'Device, sensor package, installation, initial configuration', r2c1:'Hardware + Data Service', r2c2:'Device + backend, dashboard, historical data, alerts', r3c1:'Pilot Sponsorship', r3c2:'Donor-funded pilot deployment and impact evaluation', recEyebrow:'Recommended package', recTitle:'Recommended package', recDesc:'Starting reference for one device, based on the earlier working estimate in the pitch deck. It can be customized by sensor package, connectivity, and software needs.', donor1t:'Suitable for donors', donor1p:'Fund 1–3 stations, platform development, and pilot results measurement as a demonstrative project.', donor2t:'Suitable for organizations', donor2p:'Receive equipment + dashboard + alerts + support according to the deployment purpose.',
+    useEyebrow:'Use cases', useTitle:'Where and how it can be used', u1t:'Research projects', u1p:'Universities and scientific teams can use the device for field data collection and experimental studies.', u2t:'Government monitoring', u2p:'It can be placed at critical river, lake, and reservoir points for continuous monitoring.', u3t:'Fish farms', u3p:'Alerts in cases of dissolved oxygen drop, pH deviation, or ammonium increase.', u4t:'Donor programs', u4p:'A pilot network can be created first and then expanded to involve local institutions, schools, or communities.', u5t:'Application or bot', u5p:'Although visibility may currently be provided through a Telegram bot, the same architecture can be presented as a full application for donors.',
+    footerNote:'Note: Simulation for presentation purposes. Device geometry is inspired by your prototype photo; internal architecture and data values are explanatory, not engineering documentation.',
+    optResearch:'Research / university', optGovernment:'Government / environmental authority', optFishfarm:'Fish farm', optNgo:'NGO / donor-funded pilot', scalePilot:'Pilot (1–2 stations)', scaleSmall:'Small deployment (3–5 stations)', scaleNetwork:'Network (6+ stations)'
+  }
+};
+let lang='hy';
+let view='normal';
+let scenario='normal';
+const state={temp:14.2,ph:7.6,do:8.1,ec:325,no3:4.3,nh4:0.18};
+function $(id){return document.getElementById(id)}
+function setText(id,key){ const el=$(id); if(!el) return; el.textContent=I18N[lang][key]; }
+function applyLanguage(){
+  const map={brandTag:'brandTag',badge1:'badge1',navOverview:'navOverview',navSimulator:'navSimulator',navArchitecture:'navArchitecture',navBusiness:'navBusiness',navUsecases:'navUsecases',sideFoot:'sideFoot',heroEyebrow:'heroEyebrow',heroTitle:'heroTitle',heroText:'heroText',ctaSim:'ctaSim',ctaBiz:'ctaBiz',kpi1:'kpi1',kpi1s:'kpi1s',kpi2:'kpi2',kpi2s:'kpi2s',kpi3:'kpi3',kpi3s:'kpi3s',kpi4:'kpi4',kpi4s:'kpi4s',overviewDeviceTitle:'overviewDeviceTitle',overviewDeviceText:'overviewDeviceText',mini1t:'mini1t',mini1p:'mini1p',mini2t:'mini2t',mini2p:'mini2p',mini3t:'mini3t',mini3p:'mini3p',simEyebrow:'simEyebrow',simTitle:'simTitle',simSub:'simSub',viewBtnNormal:'viewBtnNormal',viewBtnOpen:'viewBtnOpen',viewBtnWater:'viewBtnWater',statusLabel:'statusLabel',sparkLabel:'sparkLabel',sparkEvery:'sparkEvery',alertsLabel:'alertsLabel',alertsDesc:'alertsDesc',modeLabel:'modeLabel',metricsTitle:'metricsTitle',metricsSub:'metricsSub',labTemp:'labTemp',labPh:'labPh',labDo:'labDo',labEc:'labEc',labNo3:'labNo3',labNh4:'labNh4',m1t:'m1t',m1p:'m1p',m2t:'m2t',m2p:'m2p',m3t:'m3t',m3p:'m3p',archEyebrow:'archEyebrow',archTitle:'archTitle',archText:'archText',f1t:'f1t',f1p:'f1p',f2t:'f2t',f2p:'f2p',f3t:'f3t',f3p:'f3p',f4t:'f4t',f4p:'f4p',f5t:'f5t',f5p:'f5p',tech1t:'tech1t',tech1p:'tech1p',tech2t:'tech2t',tech2p:'tech2p',tech3t:'tech3t',tech3p:'tech3p',tech4t:'tech4t',tech4p:'tech4p',tech5t:'tech5t',tech5p:'tech5p',tech6t:'tech6t',tech6p:'tech6p',bizEyebrow:'bizEyebrow',bizTitle:'bizTitle',bizSub:'bizSub',orgTypeLab:'orgTypeLab',scaleLab:'scaleLab',needsLab:'needsLab',need1:'need1',need2:'need2',need3:'need3',need4:'need4',need5:'need5',need6:'need6',tCol1:'tCol1',tCol2:'tCol2',r1c1:'r1c1',r1c2:'r1c2',r2c1:'r2c1',r2c2:'r2c2',r3c1:'r3c1',r3c2:'r3c2',recEyebrow:'recEyebrow',recTitle:'recTitle',recDesc:'recDesc',donor1t:'donor1t',donor1p:'donor1p',donor2t:'donor2t',donor2p:'donor2p',useEyebrow:'useEyebrow',useTitle:'useTitle',u1t:'u1t',u1p:'u1p',u2t:'u2t',u2p:'u2p',u3t:'u3t',u3p:'u3p',u4t:'u4t',u4p:'u4p',u5t:'u5t',u5p:'u5p',footerNote:'footerNote'};
+  Object.entries(map).forEach(([id,key])=>setText(id,key));
+  $('call1').querySelector('strong').textContent=I18N[lang].call1; $('call1text').textContent=I18N[lang].call1text;
+  $('call2').querySelector('strong').textContent=I18N[lang].call2; $('call2text').textContent=I18N[lang].call2text;
+  $('call3').querySelector('strong').textContent=I18N[lang].call3; $('call3text').textContent=I18N[lang].call3text;
+  $('btnHy').classList.toggle('active',lang==='hy'); $('btnEn').classList.toggle('active',lang==='en');
+  const org=$('orgType'), scale=$('scale');
+  org.options[0].text=I18N[lang].optResearch; org.options[1].text=I18N[lang].optGovernment; org.options[2].text=I18N[lang].optFishfarm; org.options[3].text=I18N[lang].optNgo;
+  scale.options[0].text=I18N[lang].scalePilot; scale.options[1].text=I18N[lang].scaleSmall; scale.options[2].text=I18N[lang].scaleNetwork;
+  document.getElementById('deviceCaption').textContent=lang==='hy'?'Decapod · Water2Data նախատիպի վիզուալիզացիա':'Decapod · Water2Data prototype visualization'; updateScenarioLabels(); updateRecommendation(); drawSpark();
+}
+function openTab(tab){ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab)); document.querySelectorAll('.tab').forEach(s=>s.classList.add('hidden')); $('tab-'+tab).classList.remove('hidden'); }
+let deviceZoom=1;
+function changeZoom(delta){deviceZoom=Math.min(1.9,Math.max(.75,Math.round((deviceZoom+delta)*100)/100)); document.getElementById('deviceSvg').style.setProperty('--zoom',deviceZoom); document.getElementById('zoomLevel').textContent=Math.round(deviceZoom*100)+'%';}
+function resetZoom(){deviceZoom=1;document.getElementById('deviceSvg').style.setProperty('--zoom','1');document.getElementById('zoomLevel').textContent='100%';}
+function toggleDeviceFullScreen(){const el=document.getElementById('canvasWrap'); if(document.fullscreenElement){document.exitFullscreen();}else if(el.requestFullscreen){el.requestFullscreen();}}
+function setDeviceView(v){ view=v; document.querySelectorAll('.tabs .pillbtn').forEach(b=>b.classList.remove('active')); if(v==='normal') $('viewBtnNormal').classList.add('active'); if(v==='open') $('viewBtnOpen').classList.add('active'); if(v==='water') $('viewBtnWater').classList.add('active'); $('normalGroup').style.display=(v==='open')?'none':''; $('openGroup').style.display=(v==='open')?'':'none'; $('waterline').style.display=(v==='water')?'block':'none'; if(v==='water'){ $('canvasWrap').style.background='linear-gradient(180deg,#0b2030,#07131d)'; } else { $('canvasWrap').style.background='linear-gradient(180deg,#091724,#08131d)'; } }
+function setScenario(s){ scenario=s; document.querySelectorAll('.scenarioBtn').forEach(b=>b.classList.toggle('active',b.dataset.scenario===s)); if(s==='normal'){ Object.assign(state,{temp:14.2,ph:7.6,do:8.1,ec:325,no3:4.3,nh4:0.18}); } if(s==='oxygen'){ Object.assign(state,{temp:18.4,ph:7.4,do:3.5,ec:340,no3:5.1,nh4:0.42}); } if(s==='pollution'){ Object.assign(state,{temp:16.8,ph:8.6,do:5.2,ec:810,no3:18.5,nh4:2.2}); } syncInputs(); computeStatus(); drawSpark(); updateScenarioLabels(); }
+function updateScenarioLabels(){ const t=I18N[lang]; $('alertsText').textContent=(scenario==='normal'?t.alertsNone:(scenario==='oxygen'?(lang==='hy'?'DO alarm':'DO alarm'):(lang==='hy'?'pollution alert':'pollution alert'))); $('scenarioText').textContent=(scenario==='normal'?t.scenarioNormal:(scenario==='oxygen'?t.scenarioOxygen:t.scenarioPollution)); document.querySelectorAll('.scenarioBtn')[0].textContent='Normal'; document.querySelectorAll('.scenarioBtn')[1].textContent='DO Drop'; document.querySelectorAll('.scenarioBtn')[2].textContent='Pollution'; }
+function syncInputs(){ [['Temp','temp'],['Ph','ph'],['Do','do'],['Ec','ec'],['No3','no3'],['Nh4','nh4']].forEach(([A,k])=>{$('s'+A).value=state[k]; $('v'+A).textContent=state[k];}); $('vNh4').textContent=Number(state.nh4).toFixed(2); $('vNo3').textContent=Number(state.no3).toFixed(1); $('vDo').textContent=Number(state.do).toFixed(1); $('vPh').textContent=Number(state.ph).toFixed(1); $('vTemp').textContent=Number(state.temp).toFixed(1); $('vEc').textContent=Math.round(state.ec); }
+function computeStatus(){ let score=100; if(state.do<5) score-=35; if(state.do<3) score-=18; if(state.ec>700) score-=18; if(state.no3>10) score-=15; if(state.nh4>1) score-=18; if(state.ph<6.5||state.ph>8.5) score-=10; let status='good', txt='Normal'; if(score<75){status='warn'; txt='Attention';} if(score<55){status='bad'; txt='Alert';} $('statusText').className='value '+status; $('statusText').textContent=txt; $('statusBar').style.width=Math.max(score,10)+'%'; $('statusBar').style.background = status==='good' ? 'linear-gradient(90deg,#2fe1c8,#73e1a6)' : status==='warn' ? 'linear-gradient(90deg,#ffbf5e,#ffd27f)' : 'linear-gradient(90deg,#ff7b89,#ffb2bd)'; }
+function drawSpark(){ const svg=$('sparkSvg'); const base = scenario==='normal'?[52,49,53,48,50,54,47,49,51,50,52,48] : scenario==='oxygen'?[60,58,52,46,41,35,30,34,38,40,37,33] : [48,51,50,62,68,72,77,73,70,66,61,59]; const max=Math.max(...base), min=Math.min(...base); const pts=base.map((v,i)=> `${8+i*22},${68-((v-min)/(max-min||1))*50}`).join(' '); svg.innerHTML=`<polyline points="${pts}" fill="none" stroke="#5ce5de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>`; }
+
+const SENSOR_CATALOG=[
+ {key:'temp',hy:'Ջերմաստիճան',en:'Temperature',abbr:'TEMP',unit:'°C',price:60},
+ {key:'ph',hy:'Թթվայնություն (pH)',en:'pH',abbr:'pH',unit:'pH',price:180},
+ {key:'ec',hy:'Էլ․ հաղորդականություն (EC)',en:'Conductivity (EC)',abbr:'EC',unit:'µS/cm',price:140},
+ {key:'do',hy:'Լուծված թթվածին (DO)',en:'Dissolved oxygen (DO)',abbr:'DO',unit:'mg/L',price:340},
+ {key:'no3',hy:'Նիտրատներ (NO₃⁻)',en:'Nitrate (NO₃⁻)',abbr:'NO₃',unit:'mg/L',price:290},
+ {key:'nh4',hy:'Ամոնիում (NH₄⁺)',en:'Ammonium (NH₄⁺)',abbr:'NH₄',unit:'mg/L',price:300},
+ {key:'po4',hy:'Ֆոսֆատներ (PO₄³⁻)',en:'Phosphate (PO₄³⁻)',abbr:'PO₄',unit:'mg/L',price:340},
+ {key:'turb',hy:'Պղտորություն',en:'Turbidity',abbr:'NTU',unit:'NTU',price:175},
+ {key:'level',hy:'Ջրի մակարդակ',en:'Water level',abbr:'LEVEL',unit:'m',price:180},
+ {key:'orp',hy:'Օքսիդավերականգնման պոտենցիալ',en:'ORP',abbr:'ORP',unit:'mV',price:140}
+];
+const counts=Object.fromEntries(SENSOR_CATALOG.map(o=>[o.key,['temp','ph','ec','do'].includes(o.key)?1:0]));
+const assumptions=Object.fromEntries(SENSOR_CATALOG.map(o=>[o.key,o.price]));
+const MAX_PROBES=10;
+let stationTouched=false;
+const fmoney=n=>'$'+Math.round(n).toLocaleString('en-US');
+function countProbes(){return Object.values(counts).reduce((a,b)=>a+b,0)}
+function getQuote(){
+ const stations=Math.max(1,Math.min(30,Number($('stationCount').value)||1));
+ const base=Math.max(0,Number($('baseHardware').value)||0),monthlyUnit=Math.max(0,Number($('monthlyService').value)||0);
+ const modules=SENSOR_CATALOG.reduce((sum,o)=>sum+counts[o.key]*assumptions[o.key],0);
+ const dataServiceSelected=!!document.querySelector('.options input[value=dashboard]:checked, .options input[value=alerts]:checked');
+ return {stations,base,monthlyUnit,modules,count:countProbes(),unit:base+modules, hardware:(base+modules)*stations,month:(dataServiceSelected?monthlyUnit:0)*stations};
+}
+function renderSensorConfigurator(){
+ const selected=countProbes(); $('sensorCounter').textContent= lang==='hy' ? selected+' սենսոր' : selected+' sensors'; $('activeModules').textContent=selected;
+ $('sensorSectionLabel').textContent=lang==='hy'?'Սենսորների կազմաձևում':'Sensor configuration';
+ $('sensorSectionIntro').textContent=lang==='hy'?'Ընտրիր սենսորներն ու քանակը։ Գինը և սարքի ցուցադրվող չափիչ ձողերը կփոխվեն միաժամանակ։':'Choose sensor types and quantities. The price and visual probe count update together.';
+ $('sensorLimit').textContent=lang==='hy'?'Մեկ կայանում՝ առավելագույնը 10 չափիչ հանգույց (սիմուլյացիայի սահմանափակում)։':'Up to 10 probe modules per station (demo limit).';
+ $('stationCountLabel').textContent=lang==='hy'?'Սարքերի քանակ':'Number of devices';
+ $('activeModulesLabel').textContent=lang==='hy'?'Մեկ սարքի սենսորներ':'Sensors per device';
+ $('assumptionsTitle').textContent=lang==='hy'?'Փոփոխել հաշվարկի ենթադրությունները (USD)':'Edit planning assumptions (USD)';
+ $('baseHardwareText').firstChild.textContent=lang==='hy'?'Հիմնական էլեկտրոնիկա + կորպուս':'Electronics + housing';
+ $('monthlyServiceText').firstChild.textContent=lang==='hy'?'Տվյալների ծառայություն / սարք / ամիս':'Data service / device / month';
+ $('downloadQuote').textContent=lang==='hy'?'↓ Ներբեռնել հաշվարկը (CSV)':'↓ Export estimate (CSV)';
+ $('viewConfiguredDevice').textContent=lang==='hy'?'◉ Դիտել սարքը':'◉ View configured device';
+ $('sensorPriceList').innerHTML=SENSOR_CATALOG.map(o=>`<div class="sensorPriceItem ${counts[o.key]?'selected':''}">
+  <div><div class="sxname">${lang==='hy'?o.hy:o.en}</div><div class="smeta">${o.abbr} · ${o.unit}</div>
+  <div class="sprice">${fmoney(assumptions[o.key])} / ${lang==='hy'?'հատ':'unit'}</div></div>
+  <div class="qtyctrl"><button type="button" data-k="${o.key}" data-d="-1" aria-label="Remove ${o.en}" ${(counts[o.key]===0||selected<=1)?'disabled':''}>−</button><strong>${counts[o.key]}</strong><button type="button" data-k="${o.key}" data-d="1" aria-label="Add ${o.en}" ${selected>=MAX_PROBES?'disabled':''}>+</button></div>
+ </div>`).join('');
+ $('sensorPriceList').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+   const k=b.dataset.k,d=Number(b.dataset.d);if(counts[k]+d<0||counts[k]+d>3|| (d>0 && countProbes()>=MAX_PROBES)||(d<0 && countProbes()<=1))return;
+   counts[k]+=d;renderSensorConfigurator();updateRecommendation();renderProbes();refreshMetricsAvailability();
+ }));
+ const q=getQuote();$('deviceSpecPill').textContent=lang==='hy'?`${q.count} սենսոր · առանց արևային պանելների`:`${q.count} sensors · no solar panels`;
+}
+function updateRecommendation(){
+ const q=getQuote(), org=$('orgType').value, selected=[...document.querySelectorAll('.options input:checked')].map(i=>i.value);
+ const title=lang==='hy'?{research:'Հետազոտական կայան',government:'Ինստիտուցիոնալ մոնիթորինգ',fishfarm:'Ձկնաբուծարանի մոնիթորինգ',ngo:'Դոնորական պիլոտ'}[org]:{research:'Research station',government:'Institutional monitoring',fishfarm:'AquaFarm monitoring',ngo:'Donor pilot'}[org];
+ $('recTitle').textContent=title;
+ $('recPrice').textContent=`${fmoney(q.hardware)} + ${fmoney(q.month)}/${lang==='hy'?'ամիս':'mo'}`;
+ $('priceSummaryMeta').textContent=lang==='hy'?`${q.stations} սարք × ${q.count} սենսոր • մեկ սարքը՝ ${fmoney(q.unit)}`:`${q.stations} device(s) × ${q.count} sensors • ${fmoney(q.unit)} per device`;
+ const rows=lang==='hy'?[
+ ['Հիմնական հանգույց × '+q.stations, q.base*q.stations],
+ [`Սենսորներ (${q.count} հատ × ${q.stations} սարք)`,q.modules*q.stations],
+ ['Մեկանգամյա սարքավորման բյուջե',q.hardware],
+ ['Տվյալների ծառայություն / ամիս',q.month],
+ ['12 ամսվա տվյալների ծառայություն',q.month*12],
+ ['Առաջին տարվա սիմուլացված ընդհանուր բյուջե',q.hardware+q.month*12]
+ ]:[
+ ['Base hardware × '+q.stations,q.base*q.stations],
+ [`Sensors (${q.count} × ${q.stations} devices)`,q.modules*q.stations],
+ ['One-time hardware budget',q.hardware],
+ ['Data service / month',q.month],
+ ['12 months of data service',q.month*12],
+ ['Illustrative first-year budget',q.hardware+q.month*12]
+ ];
+ $('quoteBreakdown').innerHTML=rows.map((r,i)=>`<div class="breakrow ${i===5?'total':''}"><span>${r[0]}</span><span>${fmoney(r[1])}</span></div>`).join('');
+ $('budgetNote').textContent= lang==='hy' ? 'Նշում․ Գները սիմուլյացիայի խմբագրվող ենթադրություններ են, ոչ հաստատված գնառաջարկ։ Դրանք չեն ներառում տեղադրման, կալիբրացիայի, լոգիստիկայի և հարկերի հնարավոր ծախսերը։ Ամսական ծառայության $200 հենանիշը վերցված է նախորդ նախագծային մոդելից։': 'Note: Editable planning assumptions, NOT a formal price quotation. Installation, calibration, logistics, and potential taxes are excluded. The $200/month service baseline comes from the earlier project model.';
+ $('recDesc').textContent=lang==='hy'?'Կայանների թիվը, սենսորների կազմը և ծառայության փաթեթը հարմարեցվում են կազմակերպության կարիքներին։':'Station count, sensor mix, and service scope are configurable to organizational needs.';
+ const active=SENSOR_CATALOG.filter(o=>counts[o.key]).map(o=>(lang==='hy'?o.hy:o.en)+(counts[o.key]>1?' ×'+counts[o.key]:'')).slice(0,10);
+ $('tagRow').innerHTML=active.map(t=>`<span class="tag2">${t}</span>`).join('');
+ const descriptor=lang==='hy'?{
+ research:['Դաշտային հավաքագրում և հետազոտական տվյալների արտահանում։','Համապատասխանեցվող չափումների հաճախականություն և տվյալների հասանելիություն։'],government:['Դիտակետերի ցանց, շեմային ծանուցումներ և կառավարման հաշվետվություններ։','Տվյալների որակ և համակարգի սպասարկում՝ պայմանագրով ճշտվող։'],fishfarm:['Ջրի ցուցանիշների օպերատիվ վերահսկում, հատկապես DO և pH։','Ահազանգեր Telegram bot-ով կամ առանձին հավելվածով։'],ngo:['Պիլոտային ցանցի տեղադրում և չափելի արդյունքների գնահատում։','Դոնորի աջակցություն՝ տեխնիկական թիմի ու հարթակի զարգացման համար։']}[org]:{
+ research:['Field measurements and research-grade data export.','Configurable sampling frequency and access to datasets.'],government:['Station networks, threshold alerts, and management reporting.','Data QA and maintenance scope defined by contract.'],fishfarm:['Operational water monitoring, especially DO and pH.','Alerts via Telegram bot or a dedicated app.'],ngo:['Pilot network deployment and measurable impact assessment.','Donor support for the technical team and platform development.']}[org];
+ $('recList').innerHTML=descriptor.map(t=>`<li>${t}</li>`).join('') + (selected.includes('training')?'<li>'+(lang==='hy'?'Թիմի վերապատրաստում՝ ըստ պայմանավորվածության':'Team training subject to agreement')+'</li>':'');
+}
+function renderProbes(){
+ const n=countProbes(), g=$('sensorsGroup');
+ const selected=[];SENSOR_CATALOG.forEach(o=>{for(let i=0;i<counts[o.key];i++) selected.push(o);});
+ if(!n){g.innerHTML='';return;}
+ // Dark polymer probe shafts and occasional exposed metallic contact rings; concept, not CAD.
+ const maxSpan=252, step=n>1?Math.min(43,maxSpan/(n-1)):0,center=319;
+ let out='';selected.forEach((o,i)=>{
+  const x=center-(n-1)*step/2+i*step, depth=Math.abs(x-center)/maxSpan;
+  const w=(23-depth*4), y=292+Math.round(6*Math.abs((x-center)/145));
+  const len=170-10*depth+(i%3===0?8:0), tipY=y+len;
+  out+=`<g class="probe" data-sensor="${o.key}"><rect x="${(x-w/2).toFixed(2)}" y="${y}" width="${w.toFixed(2)}" height="${len}" rx="${w*.37}" fill="url(#rod)" stroke="#37444b" stroke-width="1.15" />
+   <path d="M${(x-w*.19).toFixed(2)} ${y+8} V${tipY-12}" fill="none" stroke="#75858a" stroke-opacity=".15" stroke-width="1.4"/>
+   <rect x="${x-w*.42}" y="${tipY-8}" width="${w*.84}" height="16" rx="4" fill="url(#metalTip)" opacity=".88"/>
+   <ellipse cx="${x}" cy="${tipY+6}" rx="${w*.38}" ry="3.5" fill="#6c848c" opacity=".78"/>
+   </g>`;
+ });
+ g.innerHTML=out;
+}
+function refreshMetricsAvailability(){
+ for(const [k,id] of [['temp','Temp'],['ph','Ph'],['do','Do'],['ec','Ec'],['no3','No3'],['nh4','Nh4']]){
+ const el=$('s'+id); const box=el.closest('.control'); const active=counts[k]>0; el.disabled=!active;box.style.opacity=active?'1':'.32';box.title=active?'':(lang==='hy'?'Այս սենսորը դեռ ընտրված չէ':'Sensor not selected');
+ }
+}
+function downloadSensorQuote(){
+ const q=getQuote();const rows=[['Startup','Water2Data'],['Device','Decapod'],['Purpose','Donor device estimate'],['Scenario',$('orgType').value],['Devices',q.stations],['Base device (USD)',q.base],['Sensor count per device',q.count],['Sensor modules per device (USD)',q.modules]];
+ SENSOR_CATALOG.forEach(o=>{if(counts[o.key])rows.push([o.en,counts[o.key],assumptions[o.key]])});
+ rows.push(['Hardware total USD',q.hardware],['Monthly data service USD',q.month],['First year demo budget USD',q.hardware+q.month*12],['Disclaimer','Planning assumptions only, not a price quote']);
+ const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'); const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+ const a=document.createElement('a');a.href=url;a.download='Decapod_Water2Data_sensor_price_estimate.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+['sTemp','sPh','sDo','sEc','sNo3','sNh4'].forEach(id=>$(id).addEventListener('input',()=>{ state[id.slice(1).toLowerCase()]=parseFloat($(id).value); syncInputs(); computeStatus(); drawSpark(); scenario='normal'; updateScenarioLabels(); }));
+$('btnHy').onclick=()=>{lang='hy'; document.documentElement.lang='hy'; applyLanguage();}; $('btnEn').onclick=()=>{lang='en'; document.documentElement.lang='en'; applyLanguage();};
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>openTab(b.dataset.tab)); document.querySelectorAll('.scenarioBtn').forEach(b=>b.onclick=()=>setScenario(b.dataset.scenario)); document.querySelectorAll('.options input, #orgType, #scale').forEach(el=>el.addEventListener('change',updateRecommendation));
+
+const oldApplyLanguage=applyLanguage;
+applyLanguage=function(){oldApplyLanguage();renderSensorConfigurator();refreshMetricsAvailability();};
+$('scale').addEventListener('change',()=>{if(!stationTouched){$('stationCount').value=({pilot:1,small:3,network:8})[$('scale').value];}updateRecommendation();});
+$('stationCount').addEventListener('input',()=>{stationTouched=true;let value=Number($('stationCount').value);if(value>30)$('stationCount').value=30;if(value<1)$('stationCount').value=1;updateRecommendation();});
+$('baseHardware').addEventListener('input',()=>updateRecommendation());
+$('monthlyService').addEventListener('input',()=>updateRecommendation());
+$('downloadQuote').addEventListener('click',downloadSensorQuote);
+$('viewConfiguredDevice').addEventListener('click',()=>{openTab('simulator');setDeviceView('normal')});
+applyLanguage(); syncInputs(); computeStatus(); drawSpark(); openTab('overview'); setDeviceView('normal');renderProbes();refreshMetricsAvailability(); updateRecommendation();
+
+</script>
+<script>
+window.addEventListener('message', event => {if(event.data && event.data.type==='w2d-language' && typeof applyLanguage==='function'){lang=event.data.language==='en'?'en':'hy';document.documentElement.lang=lang;applyLanguage();}});
+</script>
+</body></html>
