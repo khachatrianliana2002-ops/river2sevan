@@ -1,5 +1,30 @@
 /* Profile portrait: independent of the seven team card details */
-.team-avatar.team-avatar-portrait{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(90deg,#edf5f3 0%,#f8faf9 42%,#edf5f3 100%);color:#104257}
-.team-avatar-portrait img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center center;position:relative;inset:auto;border-radius:2px;box-shadow:0 0 18px rgba(15,70,85,.06)}
-.team-avatar-portrait img[hidden]{display:none!important}
-.team-avatar-portrait .avatar-initials{position:relative;z-index:1;font-weight:800}
+.team-avatar.team-avatar-portrait {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(90deg, #edf5f3 0%, #f8faf9 42%, #edf5f3 100%);
+  color: #104257;
+}
+.team-avatar-portrait img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center center;
+  position: relative;
+  inset: auto;
+  border-radius: 2px;
+  box-shadow: 0 0 18px rgba(15, 70, 85, 0.06);
+}
+.team-avatar-portrait img[hidden] {
+  display: none !important;
+}
+.team-avatar-portrait .avatar-initials {
+  position: relative;
+  z-index: 1;
+  font-weight: 800;
+}

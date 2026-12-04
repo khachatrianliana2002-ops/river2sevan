@@ -1,0 +1,10 @@
+# Dependencies and generated files
+node_modules/
+package-lock.json
+
+# Binary assets
+assets/
+
+# The atlas translates its UI by exact text matching (englishify + EN_MAP):
+# re-wrapping text in the markup breaks the English version, so it is kept as is.
+demos/platform.html

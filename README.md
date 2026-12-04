@@ -68,6 +68,23 @@ python3 -m http.server 8000
 Then open <http://localhost:8000/>. Serve the folder over HTTP rather than opening `index.html`
 from disk, so that paths and the demo iframe behave as they do in production.
 
+## Formatting
+
+Code style is enforced with [Prettier](https://prettier.io/) (config in `.prettierrc`: 2 spaces,
+single quotes in JS/CSS, 100-character lines, HTML formatted with `htmlWhitespaceSensitivity: strict`
+so that whitespace between inline elements, and therefore the layout, never changes).
+Prettier is a development tool only — the site itself does not use npm.
+
+```bash
+npm install            # once, installs Prettier into node_modules/ (git-ignored)
+npm run format         # format all files
+npm run format:check   # check formatting without changing files
+```
+
+`demos/platform.html` is excluded in `.prettierignore`: the atlas switches to English by matching the
+exact Armenian text of its markup (`englishify` / `EN_MAP`), and re-wrapping that text breaks the translation.
+Edit it by hand, keeping the existing line structure.
+
 ## Deployment
 
 The site is served by **GitHub Pages** from the root of the `main` branch, with the custom domain from `CNAME`.
