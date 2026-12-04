@@ -6,5 +6,6 @@ package-lock.json
 assets/
 
 # The atlas translates its UI by exact text matching (englishify + EN_MAP):
-# re-wrapping text in the markup breaks the English version, so it is kept as is.
+# re-wrapping text in the markup breaks the English version. Only its inline <style>/<script>
+# blocks are formatted (separately); never format the whole file. See README → Formatting.
 demos/platform.html

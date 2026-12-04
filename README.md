@@ -83,7 +83,10 @@ npm run format:check   # check formatting without changing files
 
 `demos/platform.html` is excluded in `.prettierignore`: the atlas switches to English by matching the
 exact Armenian text of its markup (`englishify` / `EN_MAP`), and re-wrapping that text breaks the translation.
-Edit it by hand, keeping the existing line structure.
+Its inline `<style>` and `<script>` blocks are already formatted; the HTML markup around them is kept as is.
+**Never run Prettier on the whole file.** If a block needs re-formatting, format only the contents of that
+block (for example, paste it into a temporary file and run `npx prettier --parser css` or
+`npx prettier --parser babel` on it), then put it back, leaving the markup untouched.
 
 ## Deployment
 
