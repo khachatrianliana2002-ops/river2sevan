@@ -23,11 +23,13 @@ css/
   products.css          Product demo cards and the embedded demo viewer
   team.css              Team portrait
   hero.css              Hero section with the Lake Sevan background
+  trust-badges.css      Trust & Recognition Strip (hero + band before Support)
 
 js/
   config.js             SITE_CONFIG: contact e-mail and donation URL (empty by default)
   translations.js       All UI strings, `en` and `hy`
   i18n.js               Current language, t(), changeLanguage(), language buttons
+  trust-badges.js       Copies the hero trust strip into the band before Support
   main.js               Menu, footer year, water simulator and chart, CSV export, contact form, donate button
   demos.js              Loads the product demos into the iframe and syncs their language
 
@@ -45,17 +47,59 @@ assets/images/
 
 - **Stylesheets** are linked in `<head>` in the order above; later files may override earlier ones.
 - **Scripts** are classic (non-module) scripts at the end of `<body>`, loaded **in this exact order**:
-  `config.js → translations.js → i18n.js → main.js → demos.js`.
+  `config.js → translations.js → i18n.js → trust-badges.js → main.js → demos.js`.
   They share top-level names (`SITE_CONFIG`, `copy`, `t`, `changeLanguage`, …), and `main.js`
   performs the initial `changeLanguage(language)` call, so do not reorder them or add `defer`/`type="module"`.
 - **Languages.** Elements with `data-i18n`, `data-i18n-html` or `data-i18n-placeholder` get their text
-  from `js/translations.js` by key. The default language is Armenian (`hy`); the visitor's choice is stored in
-  `localStorage` under `w2d-language`. The static text in `index.html` is English and is what
+  from `js/translations.js` by key (`data-i18n-aria` sets the `aria-label` the same way). The default
+  language is Armenian (`hy`); the visitor's choice is stored in `localStorage` under `w2d-language`. The static text in `index.html` is English and is what
   crawlers without JavaScript and link previews see.
   To change a text, edit it in **both** `en` and `hy` in `translations.js` (and in `index.html` for the English fallback).
 - **Demos** are separate pages in `demos/`. `js/demos.js` loads them into the iframe and sends the current
   language with `postMessage({type: 'w2d-language', language})`. "Open separately ↗" opens the same page in a new tab.
   They carry `<meta name="robots" content="noindex">` so search engines show the main page instead.
+
+## Updating trust badges
+
+The Trust & Recognition Strip (the five badges with the project's recognitions) appears **twice** on the
+main page: in the hero, under the CONNECTED SENSORS · REAL-TIME INSIGHTS · WATER INTELLIGENCE tags, and in a
+dark band between the Team and Support sections. Both copies come from the same markup and the same
+translation keys, so every change is made once.
+
+| What                      | Where                                                                                    |
+| ------------------------- | ---------------------------------------------------------------------------------------- |
+| Texts (Armenian, English) | `js/translations.js`, keys `trust.*`, in **both** `en` and `hy`                          |
+| Links, icons, order       | `index.html`, the hero strip `<div class="trust-strip" data-trust-source>`               |
+| English no-JS fallback    | the same hero strip in `index.html` (text between the tags)                              |
+| Lower band                | nothing to edit: `js/trust-badges.js` copies the hero strip into `<div data-trust-copy>` |
+| Styles                    | `css/trust-badges.css`                                                                   |
+
+Keys per badge: `trust.<id>.name` (bold short name) and `trust.<id>.status` (muted text), where `<id>` is
+`wsa`, `unicef`, `ucom`, `cop` or `views`; WSA also has `trust.wsa.category` (shown as `status · category`).
+Shared keys: `trust.note` (small caption under the badges), `trust.label` (screen-reader name of the list),
+`trust.newTab` (screen-reader hint "opens in a new tab").
+
+Step by step:
+
+1. **Change a text** (for example after the WSA 2026 results are announced in January 2027):
+   1. In `js/translations.js` change the value in `en` **and** in `hy`. The WSA result is
+      `trust.wsa.status` ("National Nominee" / «Ազգային թեկնածու»), marked with a `WSA 2026 RESULT` comment.
+   2. In `index.html`, find the same `data-i18n="trust.…"` in the hero strip and change the English text
+      between the tags (the text shown without JavaScript).
+2. **Change a link:** in `index.html` change `href` of the badge's `<a class="trust-badge">` in the hero strip.
+   Remove tracking parameters (`utm_*`, `rdid`, `share_url`, `fbclid`, …); escape `&` as `&amp;`.
+   Prefer permanent post addresses over `/share/…` redirects.
+3. **Show a badge without a link:** change its `<a class="trust-badge" href="…" target="_blank" rel="…">…</a>`
+   to `<span class="trust-badge">…</span>` and delete its `<span class="trust-ext">` and `<span class="trust-sr">`.
+   To make it a link again, do the reverse: `href="…"`, `target="_blank"`, `rel="noopener noreferrer"`.
+4. **Add or remove a badge:** copy or delete a whole `<li>…</li>` in the hero strip, give the new badge its
+   own `trust.<id>.name` / `trust.<id>.status` keys in both languages, and reuse one of the inline SVG icons
+   (star, trophy, medal, globe, eye; they use `currentColor`, no organization logos). With a number of badges
+   other than five, check the band layout in `css/trust-badges.css` (`repeat(5, …)` on wide screens).
+5. Run `npm run format`, then check the page locally in both languages (ՀԱՅ / EN) at desktop and phone widths.
+
+Never put badge markup into the lower band (`data-trust-copy`): it is filled automatically, and stays
+hidden when JavaScript is off.
 
 ## Run locally
 

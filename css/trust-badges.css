@@ -1,0 +1,161 @@
+/* Trust & Recognition Strip: hero (inside .hero-copy) and the dark band before #support.
+   Markup: index.html [data-trust-source]; the band copy is made by js/trust-badges.js. */
+.trust-strip {
+  margin-top: 30px;
+  max-width: 640px;
+}
+.trust-badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 8px;
+}
+.trust-badges li {
+  display: flex;
+  min-width: 0;
+}
+.trust-badge {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid rgba(189, 239, 238, 0.28);
+  border-radius: 14px;
+  background: rgba(7, 33, 48, 0.42);
+  backdrop-filter: blur(6px);
+  color: #cce8e8;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.trust-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 50%;
+  background: rgba(129, 243, 219, 0.1);
+  color: #8aebdc;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trust-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.trust-name {
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #eefdf8;
+  /* room for the ↗ mark in the top-right corner */
+  padding-right: 14px;
+}
+.trust-status {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #a3c3c7;
+  overflow-wrap: break-word;
+}
+.trust-ext {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 11px;
+  line-height: 1;
+  color: #6fa6ab;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+}
+a.trust-badge:hover,
+a.trust-badge:focus-visible {
+  border-color: rgba(174, 247, 238, 0.7);
+  background: rgba(10, 56, 67, 0.62);
+}
+a.trust-badge:hover .trust-ext,
+a.trust-badge:focus-visible .trust-ext {
+  color: #aef7ee;
+  transform: translate(2px, -2px);
+}
+.trust-note {
+  margin: 12px 2px 0;
+  max-width: 68ch;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #8fb0b6;
+}
+/* Visually hidden, read by screen readers ("opens in a new tab") */
+.trust-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Second copy: full-width dark band between #team and #support */
+.trust-band {
+  padding: 34px 0 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.trust-band .trust-strip {
+  margin-top: 0;
+  max-width: none;
+}
+@media (min-width: 1101px) {
+  .trust-band .trust-badges {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (min-width: 521px) and (max-width: 1100px) {
+  .trust-band .trust-badges {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Phones: two compact columns, icon above the text; an odd last badge spans both columns */
+@media (max-width: 520px) {
+  .trust-strip {
+    margin-top: 22px;
+  }
+  .trust-badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .trust-badges li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .trust-badge {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 10px 11px 11px;
+  }
+  .trust-icon {
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+  }
+  .trust-name {
+    font-size: 12px;
+  }
+  .trust-band {
+    padding: 26px 0 24px;
+  }
+}
