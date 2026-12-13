@@ -43,6 +43,25 @@ const copy = {
     'hero.tag1': 'CONNECTED SENSORS',
     'hero.tag2': 'REAL-TIME INSIGHTS',
     'hero.tag3': 'WATER INTELLIGENCE',
+    // Trust & Recognition Strip (hero + band before #support; both use these keys).
+    // Links, icons and the English no-JS fallback: index.html, [data-trust-source].
+    // See README → "Updating trust badges".
+    'trust.label': 'Recognition and achievements',
+    'trust.wsa.name': 'WSA 2026',
+    // WSA 2026 RESULT: update after the WSA 2026 results are announced (January 2027).
+    'trust.wsa.status': 'National Nominee',
+    'trust.wsa.category': 'Environment',
+    'trust.unicef.name': 'UNICEF & APY',
+    'trust.unicef.status': 'Grant Winner',
+    'trust.ucom.name': 'Ucom Fellowship',
+    'trust.ucom.status': 'Fellowship Awardee',
+    'trust.cop.name': 'COP17',
+    'trust.cop.status': 'Climate & Water Showcase',
+    'trust.views.name': '200K+ Views',
+    'trust.views.status': 'Decapod & River2Sevan Prototype',
+    'trust.note':
+      'Reflects verified program/competition recognitions alongside active hardware & data platform development.',
+    'trust.newTab': '(opens in a new tab)',
     'hero.scroll': 'SCROLL TO EXPLORE ↓',
     'sevan.teaserLabel': 'OUR SPECIAL FOCUS · LAKE SEVAN',
     'sevan.teaserText':
@@ -260,6 +279,24 @@ const copy = {
     'hero.tag1': 'ՄԻԱՑՎԱԾ ՏՎԻՉՆԵՐ',
     'hero.tag2': 'ՕՊԵՐԱՏԻՎ ՏՎՅԱԼՆԵՐ',
     'hero.tag3': 'ՋՐԱՅԻՆ ՏՎՅԱԼՆԵՐ',
+    // Trust & Recognition Strip — see the comment in `en` above.
+    'trust.label': 'Ճանաչում և ձեռքբերումներ',
+    'trust.wsa.name': 'WSA 2026',
+    // WSA 2026 RESULT: update after the WSA 2026 results are announced (January 2027).
+    'trust.wsa.status': 'Ազգային թեկնածու',
+    'trust.wsa.category': 'Շրջակա միջավայր',
+    'trust.unicef.name': 'UNICEF & APY',
+    'trust.unicef.status': 'Դրամաշնորհային հաղթող',
+    'trust.ucom.name': 'Ucom Fellowship',
+    'trust.ucom.status': 'Մրցանակակիր',
+    'trust.cop.name': 'COP17',
+    'trust.cop.status': 'Միջազգային ներկայացվածություն',
+    'trust.views.name': '200K+ դիտում',
+    // PENDING: awaiting confirmation whether to change Water2Data → River2Sevan (as in `en`).
+    'trust.views.status': 'Decapod և Water2Data պրոտոտիպ',
+    'trust.note':
+      'Ներառում է հաստատված մրցութային/ծրագրային ճանաչումներ և մշակման փուլում գտնվող տեխնիկական լուծումներ։',
+    'trust.newTab': '(բացվում է նոր ներդիրում)',
     'hero.scroll': 'ԲԱՑԱՀԱՅՏԵՔ ԱՎԵԼԻՆ ↓',
     'sevan.teaserLabel': 'ՄԵՐ ՀԱՏՈՒԿ ՈՒՇԱԴՐՈՒԹՅԱՆ ԿԵՆՏՐՈՆՈՒՄ · ՍԵՎԱՆԱ ԼԻՃ',
     'sevan.teaserText':
