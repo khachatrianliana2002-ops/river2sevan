@@ -292,8 +292,7 @@ const copy = {
     'trust.cop.name': 'COP17',
     'trust.cop.status': 'Միջազգային ներկայացվածություն',
     'trust.views.name': '200K+ դիտում',
-    // PENDING: awaiting confirmation whether to change Water2Data → River2Sevan (as in `en`).
-    'trust.views.status': 'Decapod և Water2Data պրոտոտիպ',
+    'trust.views.status': 'Decapod և River2Sevan պրոտոտիպ',
     'trust.note':
       'Ներառում է հաստատված մրցութային/ծրագրային ճանաչումներ և մշակման փուլում գտնվող տեխնիկական լուծումներ։',
     'trust.newTab': '(բացվում է նոր ներդիրում)',
