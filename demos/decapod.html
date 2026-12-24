@@ -150,7 +150,8 @@
         padding: 16px;
         position: sticky;
         top: 88px;
-        height: calc(100vh - 108px);
+        /* at least the window height, taller when its text needs it (short windows, Armenian) */
+        min-height: calc(100vh - 108px);
       }
       .navbtn {
         width: 100%;
@@ -472,7 +473,7 @@
       }
       .rowcards {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
         gap: 14px;
       }
       .mini {
@@ -480,6 +481,8 @@
         border: 1px solid #1a3d50;
         border-radius: 16px;
         padding: 15px;
+        min-width: 0;
+        overflow-wrap: break-word;
       }
       .mini h5 {
         margin: 0 0 8px;
@@ -555,6 +558,10 @@
         display: grid;
         grid-template-columns: 0.95fr 1.05fr;
         gap: 18px;
+      }
+      .hero > *,
+      .business-grid > * {
+        min-width: 0;
       }
       .selrow {
         display: grid;
@@ -677,6 +684,7 @@
           position: relative;
           top: 0;
           height: auto;
+          min-height: 0;
         }
         .hero,
         .grid2,
@@ -1041,7 +1049,7 @@
       }
       .sensorPriceList {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
         gap: 9px;
       }
       .sensorPriceItem {
@@ -1050,13 +1058,17 @@
         background: #0b1e2c;
         border: 1px solid #204354;
         display: grid;
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(0, 1fr) auto;
         gap: 9px;
         align-items: center;
         min-width: 0;
         transition:
           border-color 0.15s ease,
           background 0.15s ease;
+      }
+      .sensorPriceItem > :first-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
       }
       .sensorPriceItem.selected {
         background: linear-gradient(135deg, #103a42, #0b2937);
