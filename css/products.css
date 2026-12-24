@@ -31,10 +31,13 @@
     0 0 0 1px rgba(121, 228, 211, 0.45),
     0 16px 42px rgba(0, 0, 0, 0.18);
 }
+/* Same height in both cards, so their tags, titles and texts line up:
+   the picture's own proportions on narrow cards, at most 230px on wide ones */
 .product-demo-card-art {
-  height: 114px;
   width: 100%;
-  margin: -4px 0 10px;
+  aspect-ratio: 960 / 615;
+  max-height: 230px;
+  margin: -4px 0 14px;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -46,6 +49,27 @@
   width: 100%;
   height: 100%;
   max-width: 420px;
+}
+/* Decapod picture: fills the card width on narrow cards. On wide cards, where 230px is lower
+   than the picture's proportions, it keeps its height so the whole device (dome, legs,
+   molecules) stays visible; the sides are filled with the picture's colours and its edges
+   fade into them. */
+.device-art {
+  position: relative;
+  background: linear-gradient(180deg, #0b1e28 0%, #133846 42%, #133442 62%, #0f2733 100%);
+}
+.device-art img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
 }
 .product-demo-tag {
   font-size: 10px;

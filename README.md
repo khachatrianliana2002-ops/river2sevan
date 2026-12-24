@@ -38,8 +38,9 @@ demos/
   decapod.html          Decapod Device Simulator (standalone demo app, noindex)
 
 assets/images/
-  r2s-logo.png          Logo (header and footer; the favicon is still favicon.svg)
+  r2s-logo-teal.png     Logo (header and footer; the favicon is still favicon.svg)
   sevan-hero.webp       Hero background
+  decapod-card.jpg      Decapod card picture in the Simulation section (decorative)
   sevan-map.png         Map of Lake Sevan and its rivers ("Lake Sevan" section; transparent PNG)
   anna-poghosyan.jpg    Team portrait
   diana-khachatryan.jpg Team portrait
@@ -159,3 +160,15 @@ There is nothing to build: every push to `main` is published automatically, usua
 
 Before pushing, check the site locally (language switch, menu, demos, contact form) and keep the SEO tags
 in `<head>` of `index.html` intact. When the page content changes significantly, update `<lastmod>` in `sitemap.xml`.
+
+**Cache busting.** Every local stylesheet and script in `index.html` is linked with a version, for
+example `css/main.css?v=20261224`. Browsers and the GitHub Pages CDN cache these files, so after
+changing **any** CSS or JS file, set a new version (today's date, `YYYYMMDD`) on **all** of them, so
+the files always update together:
+
+```bash
+sed -i -E 's/\?v=[0-9]+"/?v=YYYYMMDD"/g' index.html   # replace YYYYMMDD with today's date
+```
+
+Images get a new file name instead when they change (as `r2s-logo-teal.png` did), and have `width` /
+`height` in the HTML so the layout does not jump while they load.
