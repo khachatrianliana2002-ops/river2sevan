@@ -21,7 +21,7 @@ css/
   main.css              Base styles, header, sections, shared components, responsive rules
   sevan.css             "Lake Sevan" section
   products.css          Product demo cards and the embedded demo viewer
-  team.css              Team portrait
+  team.css              Team portraits
   hero.css              Hero section with the Lake Sevan background
   trust-badges.css      Trust & Recognition Strip (hero + band before Support)
 
@@ -40,6 +40,8 @@ demos/
 assets/images/
   r2s-logo.png          Logo (header and footer; the favicon is still favicon.svg)
   sevan-hero.webp       Hero background
+  anna-poghosyan.jpg    Team portrait
+  diana-khachatryan.jpg Team portrait
   liana-khachatryan.jpg Team portrait
   armenia-relief.jpg    Relief image from the atlas demo (GEO_RELIEF, currently not displayed)
 ```
