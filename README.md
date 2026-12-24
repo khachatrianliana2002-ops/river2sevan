@@ -21,12 +21,12 @@ css/
   main.css              Base styles, header, sections, shared components, responsive rules
   sevan.css             "Lake Sevan" section
   products.css          Product demo cards and the embedded demo viewer
-  team.css              Team portrait
+  team.css              Team portraits
   hero.css              Hero section with the Lake Sevan background
   trust-badges.css      Trust & Recognition Strip (hero + band before Support)
 
 js/
-  config.js             SITE_CONFIG: contact e-mail and donation URL (empty by default)
+  config.js             SITE_CONFIG: contact e-mail (river2sevan@gmail.com) and donation URL (empty)
   translations.js       All UI strings, `en` and `hy`
   i18n.js               Current language, t(), changeLanguage(), language buttons
   trust-badges.js       Copies the hero trust strip into the band before Support
@@ -38,7 +38,11 @@ demos/
   decapod.html          Decapod Device Simulator (standalone demo app, noindex)
 
 assets/images/
+  r2s-logo.png          Logo (header and footer; the favicon is still favicon.svg)
   sevan-hero.webp       Hero background
+  sevan-map.png         Map of Lake Sevan and its rivers ("Lake Sevan" section; transparent PNG)
+  anna-poghosyan.jpg    Team portrait
+  diana-khachatryan.jpg Team portrait
   liana-khachatryan.jpg Team portrait
   armenia-relief.jpg    Relief image from the atlas demo (GEO_RELIEF, currently not displayed)
 ```
@@ -51,8 +55,9 @@ assets/images/
   They share top-level names (`SITE_CONFIG`, `copy`, `t`, `changeLanguage`, …), and `main.js`
   performs the initial `changeLanguage(language)` call, so do not reorder them or add `defer`/`type="module"`.
 - **Languages.** Elements with `data-i18n`, `data-i18n-html` or `data-i18n-placeholder` get their text
-  from `js/translations.js` by key (`data-i18n-aria` sets the `aria-label` the same way). The default
-  language is Armenian (`hy`); the visitor's choice is stored in `localStorage` under `w2d-language`. The static text in `index.html` is English and is what
+  from `js/translations.js` by key (`data-i18n-aria` and `data-i18n-alt` set `aria-label` and image
+  `alt` the same way). The default language is Armenian (`hy`); the visitor's choice is stored in
+  `localStorage` under `w2d-language`. The static text in `index.html` is English and is what
   crawlers without JavaScript and link previews see.
   To change a text, edit it in **both** `en` and `hy` in `translations.js` (and in `index.html` for the English fallback).
 - **Demos** are separate pages in `demos/`. `js/demos.js` loads them into the iframe and sends the current
@@ -100,6 +105,21 @@ Step by step:
 
 Never put badge markup into the lower band (`data-trust-copy`): it is filled automatically, and stays
 hidden when JavaScript is off.
+
+## Contacts
+
+- **Contact form.** On submit, `js/main.js` opens the visitor's email application with a prepared
+  message (`mailto:`) to `SITE_CONFIG.contactEmail` from `js/config.js`. There is no third-party
+  service: the site itself sends and stores nothing. If `contactEmail` is empty, the form copies the
+  message to the clipboard instead.
+- **Footer.** The last row of the footer (`<nav class="footer-contacts">` in `index.html`) links to
+  LinkedIn, Facebook and Instagram (new tab) and to the e-mail address. Their screen-reader labels
+  are the `footer.*` keys in `js/translations.js`.
+- **Changing the e-mail address:** update it in `js/config.js` (`contactEmail`); in `index.html`
+  (the footer `mailto:` link, its visible text and `aria-label`, and the English `contact.note`);
+  and in `js/translations.js`, keys `contact.note`, `contact.mailto` and `footer.email`, in both
+  `en` and `hy`.
+- The social profile URLs are also listed in the JSON-LD `sameAs` in `<head>`; keep them in sync.
 
 ## Run locally
 

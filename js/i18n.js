@@ -28,6 +28,9 @@ function changeLanguage(lang) {
   document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
     el.setAttribute('aria-label', t(el.dataset.i18nAria));
   });
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    el.alt = t(el.dataset.i18nAlt);
+  });
   document.querySelectorAll('[data-lang]').forEach((el) => {
     let active = el.dataset.lang === lang;
     el.classList.toggle('active', active);

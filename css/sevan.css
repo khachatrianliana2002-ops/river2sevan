@@ -94,81 +94,33 @@
   display: block;
 }
 .sevan-landscape {
+  margin: 0;
   border-radius: 25px;
   overflow: hidden;
   min-height: 460px;
-  background: linear-gradient(180deg, #c9eeed 0%, #92d4da 42%, #0b7799 43%, #08405d 100%);
+  display: flex;
+  flex-direction: column;
+  /* Light background in the site's colours: the map PNG is dark blue on transparent */
+  background: linear-gradient(160deg, #f4faf9 0%, #e5f3ef 100%);
+  border: 1px solid #dbe7e6;
   box-shadow: 0 23px 60px #0a53602c;
-  position: relative;
-  isolation: isolate;
 }
-.sevan-landscape:before {
-  content: '';
-  position: absolute;
-  inset: 13% -12% 42%;
-  background: #6199a7;
-  clip-path: polygon(
-    0 100%,
-    11% 53%,
-    20% 75%,
-    31% 29%,
-    43% 79%,
-    52% 44%,
-    64% 70%,
-    78% 22%,
-    90% 61%,
-    100% 35%,
-    100% 100%
-  );
-  opacity: 0.95;
+/* Whole map always visible; it takes the free height above the caption */
+.sevan-map {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 26px 26px 14px;
+  object-fit: contain;
 }
-.sevan-landscape:after {
-  content: '';
-  position: absolute;
-  inset: 25% -12% 43%;
-  background: #d9f8ef;
-  clip-path: polygon(
-    0 100%,
-    11% 62%,
-    19% 80%,
-    31% 30%,
-    43% 88%,
-    52% 55%,
-    63% 82%,
-    78% 28%,
-    89% 75%,
-    100% 40%,
-    100% 100%
-  );
-  opacity: 0.72;
-}
-.sevan-water {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 56%;
-  background:
-    repeating-linear-gradient(
-      174deg,
-      transparent 0 24px,
-      rgba(196, 246, 245, 0.2) 25px 27px,
-      transparent 29px 59px
-    ),
-    linear-gradient(175deg, #1e9db7, #053c61);
-  clip-path: polygon(0 22%, 25% 19%, 52% 23%, 74% 18%, 100% 23%, 100% 100%, 0 100%);
-}
+/* In the normal flow under the map, so it never covers it */
 .sevan-caption {
-  position: absolute;
-  z-index: 3;
-  left: 28px;
-  right: 28px;
-  bottom: 26px;
+  margin: 0 28px 26px;
   color: white;
-  background: rgba(3, 33, 51, 0.73);
+  background: rgba(3, 33, 51, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.23);
-  backdrop-filter: blur(8px);
   border-radius: 16px;
   padding: 19px;
 }

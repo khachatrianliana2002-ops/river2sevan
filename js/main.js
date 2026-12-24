@@ -7,7 +7,8 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded', String(open));
   mobileMenu.hidden = !open;
 });
-mobileMenu.querySelectorAll('a').forEach((a) =>
+// Links in the mobile menu and the logo (→ #top) close the menu
+[...mobileMenu.querySelectorAll('a'), document.querySelector('.site-header .brand')].forEach((a) =>
   a.addEventListener('click', () => {
     mobileMenu.hidden = true;
     menuToggle.setAttribute('aria-expanded', 'false');
@@ -182,7 +183,7 @@ form.addEventListener('submit', async (e) => {
   }
   const body = `Water2Data\nName: ${name}\nEmail: ${email}\nTopic: ${subject}\n\n${message}`;
   if (SITE_CONFIG.contactEmail) {
-    location.href = `mailto:${encodeURIComponent(SITE_CONFIG.contactEmail)}?subject=${encodeURIComponent('Water2Data — ' + subject)}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent('Water2Data — ' + subject)}&body=${encodeURIComponent(body)}`;
     feedback.textContent = t('contact.mailto');
     return;
   }

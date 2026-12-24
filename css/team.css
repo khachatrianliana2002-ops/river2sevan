@@ -20,6 +20,10 @@
   border-radius: 2px;
   box-shadow: 0 0 18px rgba(15, 70, 85, 0.06);
 }
+/* Anna and Diana: keep the faces (upper third of the photo) in view if the frame is ever cropped */
+.team-avatar-portrait img.team-photo {
+  object-position: 50% 30%;
+}
 .team-avatar-portrait img[hidden] {
   display: none !important;
 }

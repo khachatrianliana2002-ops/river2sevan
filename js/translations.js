@@ -84,6 +84,7 @@ const copy = {
     'sevan.simCta': 'Explore the water-quality simulation ↗',
     'sevan.source':
       'Background: <a href="https://www.fao.org/armenia/news/detail/together-for-sevan--fao-armenia-staff-join-efforts-to-protect-armenia-s--blue-jewel/en" target="_blank" rel="noopener noreferrer">FAO Armenia</a> and <a href="https://www.arlis.am/hy/acts/171479/latest" target="_blank" rel="noopener noreferrer">Armenia’s Sevan basin management plan</a>. Our monitoring activities are a project focus, not a claim of lake-wide deployment.',
+    'sevan.mapAlt': 'Map of Lake Sevan and the rivers of its basin',
     'sevan.imageTitle': 'LAKE SEVAN · ARMENIA',
     'sevan.imageText':
       'A living ecosystem worth understanding—and protecting for future generations.',
@@ -226,16 +227,21 @@ const copy = {
     'contact.opt5': 'Other',
     'contact.submit': 'Prepare message ↗',
     'contact.note':
-      'Until an official project email or form service is connected, the form prepares a message for copying. It does not send information to a server.',
+      'The form prepares an email to river2sevan@gmail.com in your email application, and you send it from there. The form itself does not send or store any data.',
     'contact.error': 'Please fill in your name, a valid email address and a message.',
     'contact.copied':
       'Your message was copied to your clipboard. Paste it into an email to the project team. Nothing has been submitted to a server.',
     'contact.manual': 'Your message is prepared below. Select and copy it; no data was sent.',
     'contact.mailto':
-      'Your email application should open with a prepared message. Please send it from there.',
+      'Your email application should open with a prepared message to river2sevan@gmail.com. Please send it from there. If nothing opened, write to us directly at river2sevan@gmail.com.',
     'footer.tagline': 'Making water intelligence accessible.',
     'footer.note': 'Designed for a more informed water future.',
     'footer.back': 'BACK TO TOP ↑',
+    'footer.contacts': 'Contacts and social media',
+    'footer.linkedin': 'River2Sevan on LinkedIn (opens in a new tab)',
+    'footer.facebook': 'River2Sevan on Facebook (opens in a new tab)',
+    'footer.instagram': 'River2Sevan on Instagram (opens in a new tab)',
+    'footer.email': 'Email river2sevan@gmail.com',
   },
   hy: {
     'hero.sevanEyebrow': 'ՄԵՐ ԱՌԱՋԻՆ ՈՒՂՂՈՒԹՅՈՒՆԸ · ՀԱՅԱՍՏԱՆ',
@@ -320,6 +326,7 @@ const copy = {
     'sevan.simCta': 'Փորձել ջրի որակի սիմուլյատորը ↗',
     'sevan.source':
       'Աղբյուրներ՝ <a href="https://www.fao.org/armenia/news/detail/together-for-sevan--fao-armenia-staff-join-efforts-to-protect-armenia-s--blue-jewel/en" target="_blank" rel="noopener noreferrer">FAO Armenia</a> և <a href="https://www.arlis.am/hy/acts/171479/latest" target="_blank" rel="noopener noreferrer">Սևանի ջրավազանի կառավարման պլան</a>։ Սևանի մոնիթորինգը ներկայացված է որպես մեր նախագծային ուղղություն, ոչ թե ամբողջ լճում արդեն ներդրված համակարգ։',
+    'sevan.mapAlt': 'Սևանա լճի և նրա ավազանի գետերի քարտեզ',
     'sevan.imageTitle': 'ՍԵՎԱՆԱ ԼԻՃ · ՀԱՅԱՍՏԱՆ',
     'sevan.imageText':
       'Կենդանի էկոհամակարգ, որը պետք է ուսումնասիրել և պահպանել ապագա սերունդների համար։',
@@ -461,16 +468,21 @@ const copy = {
     'contact.opt5': 'Այլ',
     'contact.submit': 'Պատրաստել հաղորդագրությունը ↗',
     'contact.note':
-      'Մինչև պաշտոնական էլ․ հասցեի կամ նամակների ուղարկման ծառայության միացումը՝ ձևը պատրաստում է պատճենվող հաղորդագրություն և չի ուղարկում այն սերվերին։',
+      'Ձևը պատրաստում է նամակ river2sevan@gmail.com հասցեին Ձեր էլ․ փոստի հավելվածում, և Դուք այն ուղարկում եք այնտեղից։ Ձևն ինքը ոչ մի տվյալ չի ուղարկում և չի պահպանում։',
     'contact.error': 'Լրացրեք Ձեր անունը, վավեր էլ․ փոստը և հաղորդագրությունը։',
     'contact.copied':
       'Հաղորդագրությունը պատճենվել է։ Տեղադրեք այն էլեկտրոնային նամակում և ուղարկեք թիմին։ Սերվերին ոչինչ չի փոխանցվել։',
     'contact.manual':
       'Հաղորդագրությունը պատրաստ է ստորև։ Ընտրեք և պատճենեք այն․ տվյալներ չեն ուղարկվել։',
     'contact.mailto':
-      'Պետք է բացվի Ձեր էլ․ փոստի հավելվածը՝ պատրաստված նամակով։ Այնտեղից ուղարկեք նամակը։',
+      'Պետք է բացվի Ձեր էլ․ փոստի հավելվածը՝ river2sevan@gmail.com հասցեին պատրաստված նամակով։ Ուղարկեք այն այնտեղից։ Եթե ոչինչ չբացվեց, գրեք մեզ անմիջապես river2sevan@gmail.com հասցեին։',
     'footer.tagline': 'Ջրի վերաբերյալ տվյալները՝ հասանելի բոլորին։',
     'footer.note': 'Ավելի տեղեկացված ջրային ապագայի համար։',
     'footer.back': 'ՎԵՐԱԴԱՌՆԱԼ ՍԿԻԶԲ ↑',
+    'footer.contacts': 'Կոնտակտներ և սոցիալական ցանցեր',
+    'footer.linkedin': 'River2Sevan-ը LinkedIn-ում (բացվում է նոր ներդիրում)',
+    'footer.facebook': 'River2Sevan-ը Facebook-ում (բացվում է նոր ներդիրում)',
+    'footer.instagram': 'River2Sevan-ը Instagram-ում (բացվում է նոր ներդիրում)',
+    'footer.email': 'Գրել river2sevan@gmail.com հասցեին',
   },
 };
