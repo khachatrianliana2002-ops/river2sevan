@@ -26,7 +26,7 @@ css/
   trust-badges.css      Trust & Recognition Strip (hero + band before Support)
 
 js/
-  config.js             SITE_CONFIG: contact e-mail and donation URL (empty by default)
+  config.js             SITE_CONFIG: contact e-mail (river2sevan@gmail.com) and donation URL (empty)
   translations.js       All UI strings, `en` and `hy`
   i18n.js               Current language, t(), changeLanguage(), language buttons
   trust-badges.js       Copies the hero trust strip into the band before Support
@@ -105,6 +105,21 @@ Step by step:
 
 Never put badge markup into the lower band (`data-trust-copy`): it is filled automatically, and stays
 hidden when JavaScript is off.
+
+## Contacts
+
+- **Contact form.** On submit, `js/main.js` opens the visitor's email application with a prepared
+  message (`mailto:`) to `SITE_CONFIG.contactEmail` from `js/config.js`. There is no third-party
+  service: the site itself sends and stores nothing. If `contactEmail` is empty, the form copies the
+  message to the clipboard instead.
+- **Footer.** The last row of the footer (`<nav class="footer-contacts">` in `index.html`) links to
+  LinkedIn, Facebook and Instagram (new tab) and to the e-mail address. Their screen-reader labels
+  are the `footer.*` keys in `js/translations.js`.
+- **Changing the e-mail address:** update it in `js/config.js` (`contactEmail`); in `index.html`
+  (the footer `mailto:` link, its visible text and `aria-label`, and the English `contact.note`);
+  and in `js/translations.js`, keys `contact.note`, `contact.mailto` and `footer.email`, in both
+  `en` and `hy`.
+- The social profile URLs are also listed in the JSON-LD `sameAs` in `<head>`; keep them in sync.
 
 ## Run locally
 

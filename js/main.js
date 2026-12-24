@@ -183,7 +183,7 @@ form.addEventListener('submit', async (e) => {
   }
   const body = `Water2Data\nName: ${name}\nEmail: ${email}\nTopic: ${subject}\n\n${message}`;
   if (SITE_CONFIG.contactEmail) {
-    location.href = `mailto:${encodeURIComponent(SITE_CONFIG.contactEmail)}?subject=${encodeURIComponent('Water2Data — ' + subject)}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent('Water2Data — ' + subject)}&body=${encodeURIComponent(body)}`;
     feedback.textContent = t('contact.mailto');
     return;
   }
