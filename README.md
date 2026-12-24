@@ -40,6 +40,7 @@ demos/
 assets/images/
   r2s-logo.png          Logo (header and footer; the favicon is still favicon.svg)
   sevan-hero.webp       Hero background
+  sevan-map.png         Map of Lake Sevan and its rivers ("Lake Sevan" section; transparent PNG)
   anna-poghosyan.jpg    Team portrait
   diana-khachatryan.jpg Team portrait
   liana-khachatryan.jpg Team portrait
@@ -54,8 +55,9 @@ assets/images/
   They share top-level names (`SITE_CONFIG`, `copy`, `t`, `changeLanguage`, …), and `main.js`
   performs the initial `changeLanguage(language)` call, so do not reorder them or add `defer`/`type="module"`.
 - **Languages.** Elements with `data-i18n`, `data-i18n-html` or `data-i18n-placeholder` get their text
-  from `js/translations.js` by key (`data-i18n-aria` sets the `aria-label` the same way). The default
-  language is Armenian (`hy`); the visitor's choice is stored in `localStorage` under `w2d-language`. The static text in `index.html` is English and is what
+  from `js/translations.js` by key (`data-i18n-aria` and `data-i18n-alt` set `aria-label` and image
+  `alt` the same way). The default language is Armenian (`hy`); the visitor's choice is stored in
+  `localStorage` under `w2d-language`. The static text in `index.html` is English and is what
   crawlers without JavaScript and link previews see.
   To change a text, edit it in **both** `en` and `hy` in `translations.js` (and in `index.html` for the English fallback).
 - **Demos** are separate pages in `demos/`. `js/demos.js` loads them into the iframe and sends the current

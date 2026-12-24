@@ -84,6 +84,7 @@ const copy = {
     'sevan.simCta': 'Explore the water-quality simulation ↗',
     'sevan.source':
       'Background: <a href="https://www.fao.org/armenia/news/detail/together-for-sevan--fao-armenia-staff-join-efforts-to-protect-armenia-s--blue-jewel/en" target="_blank" rel="noopener noreferrer">FAO Armenia</a> and <a href="https://www.arlis.am/hy/acts/171479/latest" target="_blank" rel="noopener noreferrer">Armenia’s Sevan basin management plan</a>. Our monitoring activities are a project focus, not a claim of lake-wide deployment.',
+    'sevan.mapAlt': 'Map of Lake Sevan and the rivers of its basin',
     'sevan.imageTitle': 'LAKE SEVAN · ARMENIA',
     'sevan.imageText':
       'A living ecosystem worth understanding—and protecting for future generations.',
@@ -320,6 +321,7 @@ const copy = {
     'sevan.simCta': 'Փորձել ջրի որակի սիմուլյատորը ↗',
     'sevan.source':
       'Աղբյուրներ՝ <a href="https://www.fao.org/armenia/news/detail/together-for-sevan--fao-armenia-staff-join-efforts-to-protect-armenia-s--blue-jewel/en" target="_blank" rel="noopener noreferrer">FAO Armenia</a> և <a href="https://www.arlis.am/hy/acts/171479/latest" target="_blank" rel="noopener noreferrer">Սևանի ջրավազանի կառավարման պլան</a>։ Սևանի մոնիթորինգը ներկայացված է որպես մեր նախագծային ուղղություն, ոչ թե ամբողջ լճում արդեն ներդրված համակարգ։',
+    'sevan.mapAlt': 'Սևանա լճի և նրա ավազանի գետերի քարտեզ',
     'sevan.imageTitle': 'ՍԵՎԱՆԱ ԼԻՃ · ՀԱՅԱՍՏԱՆ',
     'sevan.imageText':
       'Կենդանի էկոհամակարգ, որը պետք է ուսումնասիրել և պահպանել ապագա սերունդների համար։',
