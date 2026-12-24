@@ -67,18 +67,14 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" id="top">
+    <!-- No id="top" on the sticky header: without such an element, href="#top" scrolls to the very
+         top of the page (HTML spec). With it, the browser only aligns the sticky header and barely moves. -->
+    <header class="site-header">
       <div class="container nav-wrap">
         <a class="brand" href="#top" aria-label="River2Sevan / Water2Data home">
-          <span class="brand-symbol" aria-hidden="true"
-            ><svg viewBox="0 0 48 48" fill="none">
-              <path
-                d="M6 9c11 0 11 10 21 10S37 9 43 9M6 24c11 0 11 10 21 10s10-10 16-10M6 39c11 0 11-10 21-10"
-                stroke="currentColor"
-                stroke-width="4"
-                stroke-linecap="round"
-              /></svg
-          ></span>
+          <span class="brand-symbol"
+            ><img src="assets/images/r2s-logo.png" alt="" width="256" height="256"
+          /></span>
           <span class="brand-type"
             ><strong>river<span>2</span>sevan</strong><small>/ Water2Data</small></span
           >
@@ -1069,14 +1065,8 @@
       ><div class="container"
         ><div class="footer-top"
           ><a class="brand" href="#top"
-            ><span class="brand-symbol" aria-hidden="true"
-              ><svg viewBox="0 0 48 48" fill="none">
-                <path
-                  d="M6 9c11 0 11 10 21 10S37 9 43 9M6 24c11 0 11 10 21 10s10-10 16-10M6 39c11 0 11-10 21-10"
-                  stroke="currentColor"
-                  stroke-width="4"
-                  stroke-linecap="round"
-                /></svg></span
+            ><span class="brand-symbol"
+              ><img src="assets/images/r2s-logo.png" alt="" width="256" height="256" /></span
             ><span class="brand-type"
               ><strong>river<span>2</span>sevan</strong><small>/ Water2Data</small></span
             ></a

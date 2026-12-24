@@ -38,6 +38,7 @@ demos/
   decapod.html          Decapod Device Simulator (standalone demo app, noindex)
 
 assets/images/
+  r2s-logo.png          Logo (header and footer; the favicon is still favicon.svg)
   sevan-hero.webp       Hero background
   liana-khachatryan.jpg Team portrait
   armenia-relief.jpg    Relief image from the atlas demo (GEO_RELIEF, currently not displayed)

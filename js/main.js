@@ -7,7 +7,8 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded', String(open));
   mobileMenu.hidden = !open;
 });
-mobileMenu.querySelectorAll('a').forEach((a) =>
+// Links in the mobile menu and the logo (→ #top) close the menu
+[...mobileMenu.querySelectorAll('a'), document.querySelector('.site-header .brand')].forEach((a) =>
   a.addEventListener('click', () => {
     mobileMenu.hidden = true;
     menuToggle.setAttribute('aria-expanded', 'false');
