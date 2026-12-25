@@ -11,7 +11,7 @@ no frameworks, no build step and no npm dependencies.
 
 ```
 index.html              Page markup + all SEO tags (meta, Open Graph, Twitter, JSON-LD, canonical)
-favicon.svg             Site icon (also used as the logo in JSON-LD)
+favicon.ico             Site icon (16 and 32 px)
 robots.txt              Crawler rules, points to the sitemap
 sitemap.xml             Sitemap (only the main page)
 CNAME                   Custom domain for GitHub Pages (river2sevan.am)
@@ -38,7 +38,10 @@ demos/
   decapod.html          Decapod Device Simulator (standalone demo app, noindex)
 
 assets/images/
-  r2s-logo-teal.png     Logo (header and footer; the favicon is still favicon.svg)
+  r2s-logo-teal.png     Logo (header and footer)
+  logo-512.png          Square logo, 512×512 (the logo in JSON-LD)
+  favicon-192.png       Site icon, 192×192 PNG
+  apple-touch-icon.png  Home-screen icon for iOS, 180×180
   sevan-hero.webp       Hero background
   decapod-card.jpg      Decapod card picture in the Simulation section (decorative)
   sevan-map.png         Map of Lake Sevan and its rivers ("Lake Sevan" section; transparent PNG)
