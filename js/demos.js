@@ -6,7 +6,11 @@
   const title = document.getElementById('demoViewerTitle');
   const viewer = document.getElementById('productFrameShell');
   const selectButtons = [...document.querySelectorAll('.product-demo-card')];
-  const files = { atlas: 'demos/platform.html', device: 'demos/decapod.html' };
+  // ?v= makes browsers load a changed demo instead of a cached copy; update it when a demo changes.
+  const files = {
+    atlas: 'demos/platform.html?v=20261225',
+    device: 'demos/decapod.html?v=20261225',
+  };
   let current = 'atlas';
   function sendLanguage() {
     try {
