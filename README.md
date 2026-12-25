@@ -173,5 +173,9 @@ the files always update together:
 sed -i -E 's/\?v=[0-9]+"/?v=YYYYMMDD"/g' index.html   # replace YYYYMMDD with today's date
 ```
 
+The demos are loaded into the iframe by `js/demos.js` from its `files` list, which carries its own
+`?v=` for each demo page: after changing `demos/platform.html` or `demos/decapod.html`, set a new
+version there too (and then on all files in `index.html`, since `demos.js` itself changed).
+
 Images get a new file name instead when they change (as `r2s-logo-teal.png` did), and have `width` /
 `height` in the HTML so the layout does not jump while they load.
