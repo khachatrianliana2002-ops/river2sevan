@@ -104,6 +104,7 @@
       }
       .top {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 10px;
       }
@@ -561,7 +562,9 @@
         grid-template-columns: 0.95fr 1.05fr;
         gap: 18px;
       }
-      .hero > *,
+      /* The hero's left column keeps the width its content needs (the four KPI cards in one row);
+         the right column takes what is left and its cards wrap into fewer columns. */
+      .hero > :last-child,
       .business-grid > * {
         min-width: 0;
       }
@@ -570,6 +573,10 @@
         grid-template-columns: 1fr 1fr;
         gap: 12px;
         margin: 10px 0 14px;
+      }
+      .selrow > * {
+        min-width: 0;
+        overflow-wrap: anywhere;
       }
       .select,
       .checklist {
@@ -614,6 +621,8 @@
         border: 1px solid #22516a;
         border-radius: 18px;
         padding: 16px;
+        /* long Armenian words wrap instead of running out of narrow boxes */
+        overflow-wrap: anywhere;
       }
       .price {
         font-size: 34px;
@@ -1139,6 +1148,7 @@
       .breakrow span:last-child {
         font-weight: 800;
         color: #e3f7ff;
+        white-space: nowrap;
       }
       .breakrow.total {
         font-size: 15px;
