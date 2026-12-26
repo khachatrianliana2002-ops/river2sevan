@@ -47,6 +47,7 @@ assets/images/
   sevan-map.png         Map of Lake Sevan and its rivers ("Lake Sevan" section; transparent PNG)
   anna-poghosyan.jpg    Team portrait
   diana-khachatryan.jpg Team portrait
+  armen-yeranosyan.jpg  Team portrait
   liana-khachatryan.jpg Team portrait
   armenia-relief.jpg    Relief image from the atlas demo (GEO_RELIEF, currently not displayed)
 ```
